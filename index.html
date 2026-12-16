@@ -3,14 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Entrenador Airbus A400M Atlas v1 — Escuela de vuelo</title>
+<title>Entrenador Airbus A400M Atlas v8 — Escuela de vuelo</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0b0f0c">
+<meta name="theme-color" content="#03060a">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-title" content="A400M">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"></script>
+<script src="three.min.js"></script>
+<script>if(typeof THREE==="undefined"){document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous"><\/script>');}</script>
 <style>
 :root{
   --bg:#0b0f0c; --panel:#151b16; --panel2:#111712;
@@ -284,6 +285,7 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
 #ctrlOverlay .pedal .strip:nth-child(2){top:12px !important}
 #ctrlOverlay .pedal .strip:nth-child(3){top:19px !important}
 #ctrlOverlay .row button{padding:6px 4px; min-width:0; font-size:9px}
+#ctrlOverlay .assistRow button.dis{opacity:.4}
 #ctrlOverlay .levers{gap:10px; padding:0}
 #ctrlOverlay .lever{height:112px}
 #ctrlOverlay .leverWrap label{font-size:7px}
@@ -475,6 +477,78 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
   #ctrlOverlay .lever{height:50px}
   #ctrlOverlay .row button{padding:2px 4px}
 }
+
+/* ---------- escritorio / tele: vista 3D grande y panel de mandos lateral ---------- */
+@media (min-width:1000px) and (min-aspect-ratio:4/3){
+  body{flex-direction:row}
+  #stage{flex:1 1 0; min-width:0; min-height:0}
+  #panel{flex:0 0 clamp(390px,28vw,500px); width:clamp(390px,28vw,500px); height:100vh; height:100dvh; max-height:none; overflow:hidden;
+         border-top:0; border-left:3px solid #d9a21b; box-shadow:-6px 0 24px rgba(0,0,0,.5); padding:8px 10px 10px}
+  #ctrlOverlay{flex-direction:column; gap:6px; margin-bottom:6px}
+  #ctrlFlight,#ctrlEngine{flex:0 0 auto; width:100%}
+  #ctrlOverlay .yokeArea,#ctrlOverlay .yokeArea.stick{height:150px}
+  #ctrlOverlay #yokeVisual svg{width:150px; height:78px}
+  #ctrlOverlay .lever{height:124px}
+  #ctrlOverlay .pedalArea{height:44px}
+  #ctrlOverlay #stickRing{--ring:112px}
+  #ctrlOverlay #stickKnob{width:46px; height:46px; margin:-23px 0 0 -23px}
+  .grid{overflow-y:auto; overflow-x:hidden; flex:1 1 auto; min-height:0}
+  .col{flex:1 1 100%; min-width:0}
+}
+
+/* ==========================================================================
+   PIEL v7 · A400M — cabina de cristal moderna
+   superficies planas, líneas finas, cian / verde / ámbar / magenta
+   (solo color, tipografía y acabado; la disposición de los mandos no cambia)
+   ========================================================================== */
+:root{
+  --bg:#03060a; --panel:#09111a; --panel2:#060c13;
+  --ink:#e6f2fb; --ink2:#7b91a6; --accent:#34d6ff; --accent2:#ff5fd6;
+  --ok:#3be28d; --warn:#ffb41f; --bad:#ff4b4b; --bd:#1c2b3a;
+  --mono:"SF Mono","Cascadia Mono","Roboto Mono",ui-monospace,Consolas,monospace;
+  --ui:"SF Pro Text","Segoe UI","Inter","Helvetica Neue",system-ui,sans-serif;
+}
+body{font-family:var(--ui); background:#03060a}
+#panel{border-top:1px solid #1f3548; background:#050a10; box-shadow:0 -1px 0 #0f1d2a}
+.card{background:#08101a; border:1px solid #1c2b3a; border-radius:3px; box-shadow:none}
+.card h4{border-left:0; padding-left:0; color:#34d6ff; font-family:var(--ui); font-weight:600; font-size:9px;
+  letter-spacing:2px; text-transform:uppercase; border-bottom:1px solid #16293a; padding-bottom:3px; margin-bottom:5px}
+button{
+  border-radius:2px; background:#0b1520; border:1px solid #243a4e; border-bottom:2px solid #2d4a63; color:#a9c0d3;
+  font-family:var(--ui); font-weight:600; letter-spacing:.8px; box-shadow:none;
+}
+button:hover{border-color:#34d6ff; color:#e6f2fb}
+button:active{background:#04080d}
+button.on{background:#06222c; color:#7cf0b4; border-color:#34d6ff; border-bottom:2px solid #34d6ff; box-shadow:0 0 10px rgba(52,214,255,.18) inset}
+button.warn.on{background:#2a0b0b; color:#ff8a8a; border-color:#ff4b4b}
+.tel div{background:#050a10; border:1px solid #16293a; border-radius:2px}
+.tel b{color:#7cf0b4; font-family:var(--mono); font-weight:600}
+.tel span{color:#6f869b; letter-spacing:1.2px; text-transform:uppercase}
+#gaugePanel{
+  border:1px solid #1f3548; border-bottom:2px solid #34d6ff; border-radius:3px;
+  background:linear-gradient(180deg,rgba(6,12,19,.9),rgba(2,5,9,.96)); box-shadow:0 8px 28px rgba(0,0,0,.7);
+}
+.gauge span{color:#6f869b; letter-spacing:1.4px; font-family:var(--ui); text-transform:uppercase}
+.gauge span b{color:#7cf0b4; font-family:var(--mono)}
+.gauge canvas{box-shadow:0 0 0 1px #1f3548}
+#mapBox{border:1px solid #2d4a63; border-radius:2px; box-shadow:0 4px 14px rgba(0,0,0,.6)}
+#lessonBox,.mCard,.modal .mCard{background:rgba(6,11,17,.96); border:1px solid #243a4e; border-radius:3px}
+#lsHead,#lsTitle{color:#34d6ff; font-family:var(--ui); font-weight:600; letter-spacing:2px; text-transform:uppercase}
+.mCard h3,.mCard h4{color:#34d6ff; font-family:var(--ui); font-weight:600; letter-spacing:2px; text-transform:uppercase}
+.lever{border-radius:6px; border:1px solid #243a4e; background:linear-gradient(180deg,#03070b,#0a1520)}
+.leverWrap label{color:#6f869b; letter-spacing:1.2px; font-family:var(--ui); text-transform:uppercase}
+#coach,#radioBox{border-radius:2px; border-color:#243a4e}
+.setRow b{color:#34d6ff}
+.yokeArea{border-radius:3px; background:#050a10; border:1px solid #1c2b3a}
+#btnViewFloat,#btnResetFloat{border-radius:2px; background:rgba(5,10,16,.85); border:1px solid #34d6ff; color:#bfefff; font-family:var(--ui); letter-spacing:1.4px}
+*::-webkit-scrollbar-thumb{background:#243a4e}
+@media(max-width:520px){
+  button,#ctrlOverlay .row button{letter-spacing:.15px !important}
+  .gauge span{letter-spacing:.2px !important; white-space:nowrap}
+  .card h4{letter-spacing:1px}
+}
+.gauge canvas{border-radius:9px !important; box-shadow:0 0 0 1px #1f3548 !important}
+@media(max-width:520px){ #ctrlOverlay .row button{font-size:8px !important; padding-left:2px !important; padding-right:2px !important; white-space:nowrap} }
 </style>
 </head>
 <body>
@@ -607,13 +681,13 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
 <path d="M60,47 C100,43 170,41 230,44" fill="none" stroke="#fff" stroke-width="1" opacity=".28"/>
 </svg><div class="hint3d">Arrastra para girar el avión</div><h3>Airbus A400M Atlas</h3><div class="sub">Transporte militar táctico y estratégico · 4 turbohélices</div></div>
   <div class="brief"><b>Logística de guerra.</b> Diseñado para llevar cargas pesadas y voluminosas a grandes distancias y aterrizar donde otros transportes no pueden: pistas cortas, de tierra o dañadas, con hélices que invierten el paso para frenar y hasta para retroceder. Hoy lo operan varias fuerzas aéreas europeas y de otros países.</div>
-  <div class="stats"><div><b>4 × TP400-D6</b><span>TURBOHÉLICES</span></div><div><b>≈ 11 000 shp</b><span>POR MOTOR</span></div><div><b>M 0,68–0,72</b><span>CRUCERO</span></div><div><b>141 t</b><span>PESO MÁX. DESPEGUE</span></div><div><b>37 t</b><span>CARGA MÁX.</span></div><div><b>≈ 37 000 ft</b><span>TECHO</span></div></div>
+  <div class="stats"><div><b>4 × TP400-D6</b><span>TURBOHÉLICES</span></div><div><b>7 971 kW</b><span>POR MOTOR (MCP)</span></div><div><b>M 0,68–0,72</b><span>CRUCERO</span></div><div><b>137,5 t</b><span>MTOW (TCDS)</span></div><div><b>37 t</b><span>CARGA MÁX.</span></div><div><b>35 000 ft</b><span>TECHO CERT.</span></div></div>
   <details><summary>MISIÓN Y CARGA</summary><div><ul class="fl"><li><b>Bodega</b> de unos <b>17,7 m de largo, 4,0 m de ancho y 3,85 m de alto</b> (≈ 340 m³), con rampa trasera.</li><li><b>Personas:</b> 116–120 soldados o paracaidistas, o 66 camillas con 25 sanitarios (evacuación médica).</li><li><b>Carga:</b> 20 palés de 1 t, o 9 palés estándar más 58 soldados; vehículos, helicópteros y material pesado. Grúa de techo de ≈ 5 t.</li><li><b>Lanzamiento aéreo</b> de hasta ≈ 25 t con la rampa abierta en vuelo.</li><li><b>Otros papeles:</b> nodriza táctica (kit con tres puntos de reabastecimiento, ≈ 51 t de trasvase máximo), reabastecimiento en vuelo propio mediante sonda desmontable, y kits especiales como el de extinción de incendios.</li></ul></div></details>
   <details><summary>ESTRUCTURA Y TREN</summary><div><ul class="fl"><li><b>Ala alta</b> con flecha moderada y <b>cola en T</b>; materiales compuestos en buena parte de la estructura (ala, empenaje, palas).</li><li><b>Tren triciclo retráctil</b>: rueda de morro de 2 ruedas y <b>tres ejes de 2 ruedas por lado</b> en carenados laterales (sponsons) para repartir el peso en pistas blandas. El tren puede «arrodillarse» para facilitar la carga.</li><li>Gran capacidad para operar en <b>pistas cortas y sin preparar</b> gracias al tren, a las hélices reversibles y a su baja velocidad de aproximación (≈ 130 kt).</li></ul></div></details>
-  <details><summary>MOTORES Y HÉLICES</summary><div><dl class="spec"><dt>Motores</dt><dd>4 × EuroProp International TP400-D6, turbohélice de tres ejes con control FADEC</dd><dt>Potencia</dt><dd>≈ 11 000 shp (≈ 8,2 MW) por motor</dd><dt>Hélices</dt><dd>8 palas de material compuesto con forma de cimitarra, ≈ 5,33 m de diámetro</dd><dt>Rotación</dt><dd>Contrarrotantes en cada ala (los dos motores de una misma ala giran en sentidos opuestos)</dd><dt>Paso inverso</dt><dd>Hélices con paso variable totalmente inversible: frenan en tierra y permiten maniobrar hacia atrás, incluso cargado y en pendiente suave</dd></dl></div></details>
+  <details><summary>MOTORES Y HÉLICES</summary><div><dl class="spec"><dt>Motores</dt><dd>4 × EuroProp International TP400-D6, turbohélice de tres ejes con control FADEC</dd><dt>Potencia</dt><dd>7 971 kW continua máx. · 8 251 kW en despegue «uprated» por motor (≈ 10 700 / 11 000 shp; TCDS EASA A.169)</dd><dt>Hélices</dt><dd>8 palas de material compuesto con forma de cimitarra, ≈ 5,33 m de diámetro</dd><dt>Rotación</dt><dd>Contrarrotantes en cada ala (los dos motores de una misma ala giran en sentidos opuestos)</dd><dt>Paso inverso</dt><dd>Hélices con paso variable totalmente inversible: frenan en tierra y permiten maniobrar hacia atrás, incluso cargado y en pendiente suave</dd></dl></div></details>
   <details><summary>MANDOS Y CABINA</summary><div><ul class="fl"><li><b>Mandos de vuelo eléctricos</b> (fly-by-wire) con electrónica derivada del A380; <b>minipalancas laterales (sidesticks)</b> a cada lado en lugar de columna y volante.</li><li><b>Cabina de cristal:</b> unas 9 pantallas planas en color y colimadores de cabeza alta (HUD); compatible con visión nocturna.</li><li><b>Palancas de empuje:</b> cuatro, una por motor, en el pedestal central; por debajo del ralentí están las posiciones de paso inverso.</li><li>Tripulación: piloto y copiloto, más un operador de carga (loadmaster) y, según misión, un operador de sistemas.</li></ul></div></details>
-  <details><summary>DIMENSIONES Y PESOS</summary><div><dl class="spec"><dt>Envergadura</dt><dd>42,4 m</dd><dt>Longitud / altura</dt><dd>45,1 m / 14,7 m</dd><dt>Superficie alar</dt><dd>221,5 m²</dd><dt>Peso vacío operativo</dt><dd>≈ 76,5 t</dd><dt>Peso máx. despegue</dt><dd>141 t</dd><dt>Peso máx. aterrizaje</dt><dd>≈ 123 t</dd><dt>Combustible</dt><dd>≈ 62 900 L (≈ 50 t); opcionalmente un ≈ 24 % extra en depósitos de bodega</dd></dl></div></details>
-  <details><summary>ACTUACIONES</summary><div><dl class="spec"><dt>Velocidad de crucero</dt><dd>M 0,68–0,72 (≈ 300–420 kt según altitud)</dd><dt>Techo de servicio</dt><dd>≈ 37 000–40 000 ft</dd><dt>Aproximación</dt><dd>≈ 130 kt</dd><dt>Carrera de despegue</dt><dd>≈ 980 m (según peso y condiciones)</dd><dt>Carrera de aterrizaje</dt><dd>≈ 770 m</dd><dt>Alcance</dt><dd>≈ 3 300 km con carga máxima; hasta ≈ 8 700 km en traslado sin carga (cifras publicadas, varían según la fuente y el perfil)</dd></dl></div></details>
+  <details><summary>DIMENSIONES Y PESOS</summary><div><dl class="spec"><dt>Envergadura</dt><dd>42,4 m</dd><dt>Longitud / altura</dt><dd>45,1 m / 14,7 m</dd><dt>Superficie alar</dt><dd>221,5 m²</dd><dt>Peso vacío operativo</dt><dd>≈ 76,5 t</dd><dt>Peso máx. rodaje / despegue</dt><dd>137,9 t / 137,5 t (TCDS ed.07)</dd><dt>Peso máx. aterrizaje / sin combustible</dt><dd>121,5 t / 109,6 t · mínimo 78 t</dd><dt>Combustible</dt><dd>62 267 L (≈ 48,9 t); 63 076 L con carga alta (TCDS)</dd></dl></div></details>
+  <details><summary>ACTUACIONES</summary><div><dl class="spec"><dt>Velocidad de crucero</dt><dd>M 0,68–0,72 (≈ 300–420 kt según altitud)</dd><dt>Techo certificado</dt><dd>35 000 ft · despegue/aterrizaje hasta 8 500 ft · viento en cola ≤ 10 kt · pendiente ±2 %</dd><dt>Aproximación</dt><dd>≈ 130 kt</dd><dt>Carrera de despegue</dt><dd>≈ 980 m (según peso y condiciones)</dd><dt>Carrera de aterrizaje</dt><dd>≈ 770 m</dd><dt>Alcance</dt><dd>≈ 3 300 km con carga máxima; hasta ≈ 8 700 km en traslado sin carga (cifras publicadas, varían según la fuente y el perfil)</dd></dl></div></details>
   <details><summary>EN ESTE SIMULADOR</summary><div><ul class="fl"><li><b>Peso de referencia ≈ 108 t</b> (vacío + ≈ 19,5 t de carga + combustible). El empuje sale de la potencia de eje de cada motor por el rendimiento de la hélice; las 4 palancas son independientes (SYNC las junta).</li><li><b>Inversión de hélice</b> solo en tierra (zona roja de las palancas). <b>Fallo de motor</b> con hélice embanderada y asimetría de empuje: úsalo desde «Motor y sistemas».</li><li>Los <b>flaps (0·1·2·FULL), los límites de velocidad y los coeficientes aerodinámicos son estimaciones</b> didácticas, no datos de manual: no sirve para instrucción real.</li><li>Pista de 2 400 m en un valle de alta montaña.</li></ul></div></details>
 <label class="setRow chk" style="margin-top:10px"><input type="checkbox" id="infoNo"> <span>No mostrar al iniciar</span></label>
   <button class="startBtn" onclick="Info.close()">EMPEZAR A VOLAR</button>
@@ -676,7 +750,14 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
           <div class="pedal" id="pedalR"><div class="strip" style="top:9px"></div><div class="strip" style="top:19px"></div><div class="strip" style="top:29px"></div></div>
         </div>
 
-        <div class="row" style="margin-top:5px">
+        <div class="row assistRow" style="margin-top:5px">
+          <button id="asCoord" title="Timón automático">TIMÓN A</button>
+          <button id="asLevel" title="Alas niveladas al soltar">ALAS</button>
+          <button id="asTrim" title="Compensador automático">TRIM A</button>
+          <button id="asSpd" title="Mandos más suaves a velocidad alta">VEL</button>
+        </div>
+        <div id="asNote" class="help" style="font-size:9px;min-height:11px;margin:1px 0 0"></div>
+        <div class="row" style="margin-top:3px">
           <button id="btnBrake">FRENOS</button>
           <button id="trimDown" style="flex:0 0 74px">TRIM ▼</button>
           <span style="flex:1;text-align:center;font:700 11px var(--mono);color:var(--ink2)">
@@ -747,6 +828,7 @@ button.warn.on{background:rgba(255,92,92,.2); color:var(--bad); border-color:var
         <div class="row">
           <button id="btnGyro">Giroscopio</button>
           <button id="btnGyroC">Centrar</button>
+          <button id="btnOne">1 MANO</button>
         </div>
         <p id="wpInfo" class="help" style="margin-top:6px;font-size:10px">
           Waypoints de práctica. Selecciona «Navegación».
@@ -1770,7 +1852,7 @@ const sign = x => x<0?-1:(x>0?1:0);
 
 /* ==========================================================================
    MODELO DE VUELO  (6-DOF simplificado, cuerpo x=adelante, y=derecha, z=abajo)
-   Airbus A400M Atlas · 4 × EuroProp TP400-D6 (≈ 11 000 shp cada uno), hélices de 8 palas
+   Airbus A400M Atlas · 4 × EuroProp TP400-D6 (7 971 kW cada uno), hélices de 8 palas
    Referencia de calibración (≈ 108 t, nivel del mar, ISA, valores aproximados):
    Vs1 ≈ 139 kt · Vs0 (flaps FULL) ≈ 110 kt · aproximación ≈ 130–135 kt ·
    carrera de despegue ≈ 800 m · crucero M 0,45–0,70 según altitud
@@ -1779,11 +1861,12 @@ const sign = x => x<0?-1:(x>0?1:0);
    (no proceden del manual de vuelo). Empuje = potencia de eje × rendimiento de hélice.
    ========================================================================== */
 const P = {
+  elevM: 0,              // elevación del aeródromo (m): solo cambia la densidad del aire
   mEmpty: 96500,         // vacío operativo 76,5 t + tripulación + 19,5 t de carga; la masa total suma el combustible
   mRef: 108000,
   S: 221.5, b: 42.4, c: 5.22, g: 9.81,
   Ix: 1.2e7, Iy: 1.4e7, Iz: 2.4e7,
-  Pmax: 8.2e6,           // potencia de eje por motor (TP400-D6 ≈ 11 000 shp) a nivel del mar (W)
+  Pmax: 8.25e6,          // potencia de eje por motor (TP400-D6: 7 971 kW continua máx., 8 251 kW despegue «uprated», TCDS EASA A.169 ed.07) a nivel del mar (W)
   Tstat: 115000,         // empuje estático por motor a nivel del mar (N)
   CL0: 0.25, CLa: 4.9, CLe: 0.45, CLf: 0.90,
   CD0: 0.022, k: 0.047, CDf: 0.075, CDgear: 0.014, CDab: 0.045,
@@ -1799,7 +1882,7 @@ const P = {
   Mrot: 9.0e5,           // momento de cabeceo necesario para levantar la rueda de morro (N·m)
   engY: [-13.3, -5.9, 5.9, 13.3],   // posición lateral de los 4 motores (m, derecha +)
   // velocidades de referencia (kt) — aproximadas para ≈ 105 t
-  Vs0: 108, Vs1: 138, Vr: 125, Vapp: 130, Vglide: 170, Vfe: 200, Vno: 300, Vne: 310, Mmo: 0.72,
+  Vs0: 108, Vs1: 138, Vr: 125, Vapp: 130, Vglide: 170, Vfe: 200, Vno: 300, Vne: 300, Mmo: 0.72,
   Vle: 230, VloDn: 200, VloUp: 220
 };
 P.gearSag = P.mRef*P.g/P.gearK;        // compresión estática
@@ -1808,8 +1891,13 @@ const FLAPS = [0, 0.35, 0.7, 1];       // palanca de flaps: 0 · 1 · 2 · FULL 
 const FLAP_NAMES = ['0','1','2','FULL'];
 const flapDeg = f => Math.round(f*40);
 const flapName = f => { let b=0; for(let i=1;i<FLAPS.length;i++) if(Math.abs(f-FLAPS[i])<Math.abs(f-FLAPS[b])) b=i; return FLAP_NAMES[b]; };
-const FUEL_MAX = 50300;                // combustible interno utilizable (kg)
+/* Límites certificados (EASA TCDS A.169 ed.07, 28-11-2025): MTOW 137 500 kg · MTW 137 900 kg · MLW 121 500 kg · MZFW 109 600 kg · masa mín. 78 000 kg
+   VMO 300 kt / M 0,72 · techo 35 000 ft · altitud máx. despegue/aterrizaje 8 500 ft · viento en cola ≤ 10 kt · pendiente de pista ±2 % ·
+   toma: velocidad vertical ≤ 600 ft/min por debajo de MLW */
+const LIM = { MTOW:137500, MLW:121500, MZFW:109600, MINW:78000, ceilingFt:35000, toAltFt:8500, tailKt:10, slope:2, tdFpm:600 };
+const FUEL_MAX = 48879;                // combustible interno utilizable (kg)
 const N_IDLE = 60;                     // ralentí del generador de gas (% Ng)
+const PB_K = 0.30;                    // fracción del empuje inverso disponible en marcha atrás (power-back)
 const L_IDLE = 0.2;                    // posición de la palanca en ralentí (por debajo: inversión)
 const lvrPF  = l => clamp((l - L_IDLE)/(1 - L_IDLE), 0, 1);     // 0..1 de potencia hacia delante
 const lvrRev = l => clamp((L_IDLE - l)/L_IDLE, 0, 1);           // 0..1 de potencia inversa
@@ -1818,7 +1906,7 @@ const smin3 = (a,b)=> Math.pow(Math.pow(a,-3)+Math.pow(b,-3), -1/3);
 
 /* Turbohélice: N = % Ng. Potencia de eje → empuje (estático acotado, ηP/V en vuelo), consumo (kg/s) */
 function engThrust(N, V, hAbs, rev){
-  const sig = Math.exp(-hAbs/8500);
+  const sig = Math.exp(-(hAbs+P.elevM)/8500);
   const M = V/soundSpeed(hAbs);
   const x = clamp((N - N_IDLE)/(100 - N_IDLE), 0, 1.04);
   const pw = 0.012 + 0.988*Math.pow(x, 1.3);                  // fracción de potencia
@@ -1873,7 +1961,7 @@ class Aircraft {
     const c = this.controls;
     this.time = 0;
     this.crashed = false; this.stalled = false; this.stallWarn = false; this.buffet = 0;
-    this.engineFail = false; this.engOut = [0,0,0,0]; this.hardLanding = false; this.tailStrike = false;
+    this.engineFail = false; this.engOut = [0,0,0,0]; this.hardLanding = false; this.tailStrike = false; this.pbTip = false;
     this.td = null; this.touchCount = 0; this.liftoff = null;
     this.u=this.v=this.w=this.p=this.q=this.r=0;
     this.phi=this.theta=0;
@@ -1914,7 +2002,7 @@ class Aircraft {
     }
 
     const altM = (o.altFt||2000)/FT;
-    const rho  = 1.225*Math.exp(-altM/8500);
+    const rho  = 1.225*Math.exp(-(altM+P.elevM)/8500);
     const V    = (o.ias/KT)/Math.sqrt(rho/1.225);
     const gam  = (o.gamma||0)*DEG;
     const tr = this.trimFor(V, rho, gam, c.flap);
@@ -1999,7 +2087,7 @@ class Aircraft {
     /* --- atmósfera y aire relativo --- */
     const gh = terrH(this.z,this.x); this.gh = gh;
     const hAbs = Math.max(0, this.y - P.yRest);
-    const rho = 1.225*Math.exp(-hAbs/8500);
+    const rho = 1.225*Math.exp(-(hAbs+P.elevM)/8500);
 
     /* --- viento variable: un cambio de viento cambia la velocidad respecto al aire --- */
     this.updateGust(dt, hAbs);
@@ -2110,7 +2198,11 @@ class Aircraft {
       }
       this.Ni[i] = Ni;
       const e = engThrust(Ni, V, hAbs, rev > 0.02);
-      const Ti = run_i ? e.T : 0;
+      let Ti = run_i ? e.T : 0;
+      if(contact && rev > 0.02 && run_i){   // rango de tierra: la inversión a baja velocidad es mucho menor que la de la rodadura de aterrizaje (didáctico)
+        const ug0 = this.u;
+        Ti *= ug0 >= 0 ? PB_K + (1-PB_K)*clamp(ug0/3, 0, 1) : PB_K*clamp(1 + ug0/6, 0, 1);
+      }
       Tsum += Ti; Nyaw -= Ti*P.engY[i];
       const ffi = run_i ? e.ff : 0; this.ffi[i] = ffi; ffSum += ffi;
       let egtT;
@@ -2253,6 +2345,11 @@ class Aircraft {
       if(Math.abs(ug) > dv) ug -= sign(ug)*dv; else ug = 0;
       this.u = ug - wbx;
       this.v = vg - wby;
+      // BEA-É A-2024-15-I: frenar en marcha atrás hace cabecear el avión hacia arriba hasta que la rampa toca el suelo
+      if(!belly && this.u < -0.5 && c.brake > 0.2){
+        this.theta += 0.24*c.brake*clamp(-this.u/2.5, 0.3, 1.5)*dt;
+        if(this.theta > 8*DEG){ this.tailStrike = true; this.pbTip = true; }
+      } else if(!belly && this.theta > 0.002 && Math.abs(this.u) < 0.5){ this.theta = damp(this.theta, 0, 1.2, dt); }
     }
 
     if(this.crashed){
@@ -2271,8 +2368,10 @@ class Aircraft {
                 : (this.egt > 730 && sy.engineOn) ? 'ITT ALTA · REDUCE POTENCIA' + (sy.startPhase ? ' / CORTA LA LLAVE' : '')
                 : this.gearOver && gp > 0 && gp < 1 ? 'EXCESO DE VELOCIDAD · TREN'
                 : (this.gearWarn && hAbs < 250 && iasKt < 150) ? 'TREN NO ABAJO'
+                : (contact && this.u < -0.5 && c.brake > 0.2) ? 'NO FRENES EN MARCHA ATRÁS · CABECEO'
                 : iasKt > P.Vne ? 'EXCESO DE VELOCIDAD (VMO)'
                 : mach > P.Mmo ? 'MACH LÍMITE'
+                : hAbs*3.28084 > 35000 ? 'TECHO CERTIFICADO 35 000 FT'
                 : (this.stalled && Math.abs(this.p) > 1.2) ? 'AUTORROTACIÓN'
                 : this.hardLanding && contact && this.time - (this.td?this.td.t:0) < 4 ? 'ATERRIZAJE DURO'
                 : (this.fuel < 2500 && sy.engineOn) ? 'COMBUSTIBLE BAJO'
@@ -2281,7 +2380,7 @@ class Aircraft {
 
   state(){
     const hAbs = Math.max(0, this.y - P.yRest);
-    const rho = 1.225*Math.exp(-hAbs/8500);
+    const rho = 1.225*Math.exp(-(hAbs+P.elevM)/8500);
     const V = this.airspeed();
     const gs = Math.hypot(this.vel.x, this.vel.z);
     const trk = Math.atan2(this.vel.z, this.vel.x);
@@ -2365,8 +2464,14 @@ const sun = new THREE.DirectionalLight(TERR_BIOME.sunColor, 1.0);
 sun.position.set(400, 700, 300); scene.add(sun);
 
 const glCanvas = $('glCanvas');
-const renderer = new THREE.WebGLRenderer({ canvas:glCanvas, antialias:true, powerPreference:'high-performance' });
-renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+const GFXLOW = (()=>{ let v = null;
+  try{ const q = new URLSearchParams(location.search).get('gfx');
+       if(q){ if(q==='low') localStorage.setItem('a400m_gfx','low'); else localStorage.removeItem('a400m_gfx'); }
+       v = localStorage.getItem('a400m_gfx'); }catch(e){}
+  return v === 'low'; })();
+function gfxDpr(){ return GFXLOW ? 1 : Math.min(2, window.devicePixelRatio||1); }
+const renderer = new THREE.WebGLRenderer({ canvas:glCanvas, antialias:!GFXLOW, powerPreference: GFXLOW ? 'low-power' : 'high-performance' });
+renderer.setPixelRatio(gfxDpr());
 
 /* --- suelo --- */
 const groundMat = new THREE.MeshLambertMaterial({ color:0x4d7a3d });
@@ -3109,6 +3214,29 @@ const cockpitNose = new THREE.Group();
     B(0.055,0.075,0.085,M(0x0b0d0e,0.2),sg*1.04,-0.47,-0.54,0.30,0,0);
     B(0.040,0.010,0.010,M(0xc0392b,0.6),sg*1.04,-0.44,-0.575,0.30,0,0);      // pulsador de desconexión
   });
+  /* ---- v7: detalle de cabina (pieles, avisos de cejilla, limpiaparabrisas, ventanillas laterales, parasoles) ---- */
+  const GS2 = -0.16;
+  const leather = tex(256,64,(g,w,h)=>{ g.fillStyle='#14181b'; g.fillRect(0,0,w,h); for(let i=0;i<1800;i++){ const v=Math.random()<.5?0:255; g.fillStyle=`rgba(${v},${v},${v},${Math.random()*.07})`; g.fillRect(Math.random()*w,Math.random()*h,1.5,1.5); }
+    g.strokeStyle='rgba(170,185,195,.55)'; g.lineWidth=1.2; g.setLineDash([5,4]); g.beginPath(); g.moveTo(0,h-10); g.lineTo(w,h-10); g.stroke(); });
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(3.2,0.50), new THREE.MeshBasicMaterial({ map:leather })); m.position.set(0,-0.341,-1.01); m.rotation.x = -Math.PI/2 - GS2; cockpitNose.add(m); }
+  /* cejilla de avisos (fila de pilotos luminosos sobre el parabrisas) */
+  const eyebrow = tex(512,32,(g,w,h)=>{ g.fillStyle='#07090b'; g.fillRect(0,0,w,h); const cols=['#3a454c','#3a454c','#3a454c','#a06c10','#3a454c','#3a454c','#1f8f57','#3a454c','#3a454c','#3a454c','#3a454c','#a02a2a','#3a454c','#3a454c','#1f8f57','#3a454c'];
+    for(let k=0;k<16;k++){ g.fillStyle=cols[k]; g.fillRect(10+k*31,10,20,12); g.fillStyle='rgba(0,0,0,.45)'; g.fillRect(10+k*31,15,20,1.5); } });
+  { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.06), new THREE.MeshBasicMaterial({ map:eyebrow })); m.position.set(0,0.545,-0.985); cockpitNose.add(m); }
+  /* botones MASTER WARNING / CAUTION */
+  [-1,1].forEach(s=>{ B(0.10,0.04,0.07,M(0xff4b4b,0.95),s*1.12,-0.318,-0.88,-0.16,0,0); B(0.10,0.04,0.07,M(0xffb41f,0.95),s*0.98,-0.318,-0.88,-0.16,0,0); });
+  /* limpiaparabrisas aparcados */
+  [-1,1].forEach(s=>{ B(0.95,0.014,0.024,KN,s*0.62,-0.292,-1.07,0,0,s*0.03); B(0.03,0.03,0.03,GR,s*0.14,-0.30,-1.07,0,0,0); B(0.44,0.014,0.018,KN,s*0.20,-0.295,-1.07,0,0,0); });
+  /* parasoles recogidos */
+  [-1,1].forEach(s=>B(0.95,0.022,0.34,GR,s*0.80,0.60,-0.92,0.10,0,0));
+  /* ventanillas laterales deslizantes y puerta */
+  [-1,1].forEach(s=>{
+    B(0.07,0.95,0.07,FR,s*1.48,0.12,-0.62,0,0,0);                    // montante delantero de la ventanilla
+    B(0.06,0.07,1.05,FR,s*1.50,0.60,-0.10,0,0,0);                    // larguero superior
+    B(0.12,0.11,1.05,DKM,s*1.50,-0.38,-0.10,0,0,0);                  // alféizar
+    B(0.05,0.85,1.05,GR,s*1.55,-0.82,-0.15,0,0,0);                   // panel de la puerta
+    B(0.04,0.05,0.30,M(0x6d7a82,0.5),s*1.52,-0.45,-0.05,0,0,0);      // maneta de la ventanilla
+  });
 })();
 camera.add(cockpitNose);
 
@@ -3520,7 +3648,7 @@ function drawHUD(st){
 
   /* arco de banco */
   ctx.save(); ctx.translate(cx,cy);
-  ctx.strokeStyle='rgba(150,210,250,.50)';
+  ctx.strokeStyle='rgba(90,255,190,.50)';
   for(const a of [-60,-45,-30,-20,-10,0,10,20,30,45,60]){
     const rad = (a-90)*DEG;
     const len = (a%30===0)? 15*sc : (a%10===0? 10*sc : 6*sc);
@@ -3534,7 +3662,7 @@ function drawHUD(st){
 
   /* puntero de banco (fijo al avión) */
   ctx.save(); ctx.translate(cx,cy); ctx.rotate(st.phi);
-  ctx.fillStyle='#f0b429';
+  ctx.fillStyle='#ff5fd6';
   ctx.beginPath();
   ctx.moveTo(0, -R-5*sc);
   ctx.lineTo(-6*sc, -R+9*sc);
@@ -3548,8 +3676,8 @@ function drawHUD(st){
   ctx.rotate(-st.phi);
   ctx.translate(0, st.theta*RAD*pxDeg);
 
-  ctx.strokeStyle='rgba(200,235,255,.78)';
-  ctx.fillStyle  ='rgba(200,235,255,.88)';
+  ctx.strokeStyle='rgba(120,255,200,.78)';
+  ctx.fillStyle  ='rgba(120,255,200,.88)';
   ctx.lineWidth = 1.7*sc;
   ctx.font = `bold ${11*sc}px ui-monospace,monospace`;
   ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -3584,7 +3712,7 @@ function drawHUD(st){
   /* vector de trayectoria (a dónde va realmente el avión) */
   if(st.gsKt > 20){
     const fx = clamp(st.drift*RAD, -25, 25)*pxDeg, fy = -clamp(st.gamma*RAD, -40, 40)*pxDeg;
-    ctx.strokeStyle = '#7cfc9a'; ctx.lineWidth = 2*sc; ctx.setLineDash([]);
+    ctx.strokeStyle = '#5dffb0'; ctx.lineWidth = 2*sc; ctx.setLineDash([]);
     ctx.beginPath(); ctx.arc(fx, fy, 7*sc, 0, Math.PI*2);
     ctx.moveTo(fx-7*sc, fy);  ctx.lineTo(fx-17*sc, fy);
     ctx.moveTo(fx+7*sc, fy);  ctx.lineTo(fx+17*sc, fy);
@@ -3595,20 +3723,20 @@ function drawHUD(st){
 
   /* símbolo fijo de aeronave */
   ctx.save(); ctx.translate(cx,cy);
-  ctx.strokeStyle='#f0b429'; ctx.lineWidth=3*sc; ctx.lineCap='round';
+  ctx.strokeStyle='#ff5fd6'; ctx.lineWidth=3*sc; ctx.lineCap='round';
   ctx.beginPath();
   ctx.moveTo(-52*sc,0); ctx.lineTo(-18*sc,0);
   ctx.moveTo( 18*sc,0); ctx.lineTo( 52*sc,0);
   ctx.stroke();
-  ctx.beginPath(); ctx.arc(0,0,3.4*sc,0,Math.PI*2); ctx.fillStyle='#f0b429'; ctx.fill();
+  ctx.beginPath(); ctx.arc(0,0,3.4*sc,0,Math.PI*2); ctx.fillStyle='#ff5fd6'; ctx.fill();
   ctx.restore();
 
   /* estado de configuración: tren · flaps · MP · rpm */
   ctx.save(); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font = `bold ${11*sc}px ui-monospace,monospace`;
   const gp = st.gearPos, gtxt = gp >= 0.999 ? 'TREN ▼' : (gp <= 0.001 ? 'TREN ▲' : 'TREN ···');
-  ctx.fillStyle = st.gearWarn ? '#ff5c5c' : (gp >= 0.999 ? '#3ddc84' : (gp <= 0.001 ? '#9fb4d0' : '#ffd54f'));
+  ctx.fillStyle = st.gearWarn ? '#ff5c5c' : (gp >= 0.999 ? '#3ddc84' : (gp <= 0.001 ? '#7fc8e8' : '#ffd54f'));
   ctx.fillText(gtxt, cx - 112*sc, h*0.09);
-  ctx.fillStyle = '#9fb4d0';
+  ctx.fillStyle = '#7fc8e8';
   ctx.fillText('FLAPS ' + flapName(st.flap) + '   POT ' + Math.round(st.pf*100) + '%' + (st.rev > 0.05 ? ' · REV' : '') + (st.ab > 0.15 ? ' · SPOILER' : '') + '   M' + st.mach.toFixed(2), cx + 62*sc, h*0.09);
   ctx.restore();
 }
@@ -3958,34 +4086,468 @@ function keysToFeel(dt){
 /* ==========================================================================
    MANDO (GAMEPAD)
    ========================================================================== */
-function applyGamepad(){
-  const pads = navigator.getGamepads ? navigator.getGamepads() : [];
-  let gp = null;
-  for(let i=0;i<pads.length;i++){
-    if(pads[i] && pads[i].axes && pads[i].axes.length >= 2){ gp = pads[i]; break; }
+/* ==========================================================================
+   JOYSTICK / MANDO (Gamepad API) — asignación de ejes y botones configurable
+   ========================================================================== */
+const JOY = (function(){
+  const KEY='joy_cfg_v1';
+  const AX=[['aileron','Alabeo (izq/der)'],['elevator','Cabeceo (profundidad)'],['rudder','Timón (pedales/torsión)'],['throttle','Gases (palanca)']];
+  const BT=[['brake','Frenos (mantener)'],['gear','Tren (alternar)'],['flapUp','Flaps +'],['flapDn','Flaps −'],['trimUp','Trim ▲'],['trimDn','Trim ▼']];
+  // perfil por defecto: X, Y, torsión, palanca (T.16000M + TWCS y similares); ajustable en pantalla
+  const DEF={ax:{aileron:{i:0,inv:0},elevator:{i:1,inv:0},rudder:{i:2,inv:0},throttle:{i:3,inv:0}},bt:{brake:0,gear:1,flapUp:3,flapDn:2,trimUp:-1,trimDn:-1},dz:0.05};
+  let cfg; try{ cfg=JSON.parse(localStorage.getItem(KEY)||'null'); }catch(e){ cfg=null; }
+  if(!cfg||!cfg.ax) cfg=JSON.parse(JSON.stringify(DEF));
+  function save(){ try{ localStorage.setItem(KEY,JSON.stringify(cfg)); }catch(e){} }
+  const st={act:0, thr:null, was:{}, bprev:{}, held:{}};
+  function pad(){ const p=navigator.getGamepads?navigator.getGamepads():[]; for(let i=0;i<p.length;i++) if(p[i]&&p[i].axes&&p[i].axes.length>=2) return p[i]; return null; }
+  function dz(v,d){ const a=Math.abs(v); return a<d?0:Math.sign(v)*(a-d)/(1-d); }
+  function val(gp,k){ const m=cfg.ax[k]; if(!m||m.i<0||m.i>=gp.axes.length) return null; let v=gp.axes[m.i]; return m.inv?-v:v; }
+  function setThr(v){ try{ if(typeof thrAll==='function') thrAll(v); else if(typeof leverThrottle!=='undefined'&&leverThrottle) leverThrottle.set(v); else feel.cmd.throttle=v; }catch(e){} }
+  function flap(d){ try{ const v=Math.round(leverFlap.get()*3)/3+d/3; leverFlap.set(Math.max(0,Math.min(1,v))); }catch(e){} }
+  function edge(gp,k,fn){ const b=cfg.bt[k]; if(b<0||!gp.buttons[b]) return; const p=gp.buttons[b].pressed; if(p&&!st.bprev[k]) fn(); st.bprev[k]=p; }
+  function apply(dt){
+    const gp=pad(); if(!gp) return false;
+    const now=performance.now(), d=cfg.dz||0.05; let moved=false;
+    const upd=(k,fn)=>{ const raw=val(gp,k); if(raw===null) return; const v=dz(raw,d); if(v!==0){ fn(v); st.was[k]=1; moved=true; } else if(st.was[k]){ fn(0); st.was[k]=0; } };
+    upd('aileron',v=>feel.cmd.aileron=v);
+    upd('elevator',v=>feel.cmd.elevator=-v);
+    upd('rudder',v=>feel.cmd.rudder=v);
+    const t=val(gp,'throttle');
+    if(t!==null){ const v=Math.max(0,Math.min(1,(t+1)/2)); if(st.thr===null) st.thr=v; else if(Math.abs(v-st.thr)>0.015){ st.thr=v; setThr(v); moved=true; } }
+    const b=cfg.bt.brake; if(b>=0&&gp.buttons[b]&&gp.buttons[b].value>0.3){ ac.controls.brake=Math.max(ac.controls.brake,gp.buttons[b].value); moved=true; }
+    edge(gp,'gear',()=>{ if(typeof toggleGear==='function') toggleGear(); });
+    edge(gp,'flapUp',()=>flap(1)); edge(gp,'flapDn',()=>flap(-1));
+    if(typeof feel!=='undefined'&&feel.trim){
+      if(cfg.bt.trimUp>=0&&gp.buttons[cfg.bt.trimUp]&&gp.buttons[cfg.bt.trimUp].pressed) feel.trim.elevator=Math.min(0.5,feel.trim.elevator+0.35*(dt||0.016));
+      if(cfg.bt.trimDn>=0&&gp.buttons[cfg.bt.trimDn]&&gp.buttons[cfg.bt.trimDn].pressed) feel.trim.elevator=Math.max(-0.5,feel.trim.elevator-0.35*(dt||0.016));
+    }
+    if(moved) st.act=now;
+    return (now-st.act)<1500;     // mientras se usa, el teclado no pisa el joystick
   }
-  if(!gp) return false;
-  const ax = gp.axes, bt = gp.buttons || [];
-  if(Math.abs(ax[0])>0.02) feel.cmd.aileron  = ax[0];
-  if(Math.abs(ax[1])>0.02) feel.cmd.elevator = -ax[1];
-  if(ax.length > 3) thrAll(clamp((ax[3]+1)/2, 0, 1));
-  if(ax.length > 2 && Math.abs(ax[2])>0.02) feel.cmd.rudder = ax[2];
-  if(bt[6]) ac.controls.brake = Math.max(ac.controls.brake, bt[6].value||0);
-  if(bt[7]) ac.controls.brake = Math.max(ac.controls.brake, bt[7].value||0);
-  return true;
-}
+  /* ---------- pantalla de asignación ---------- */
+  let box=null, tmr=null, learn=null;
+  function css(){ if(document.getElementById('joyCss')) return; const s=document.createElement('style'); s.id='joyCss'; s.textContent=
+   '#joyBox{position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.72);display:flex;align-items:center;justify-content:center;font:13px system-ui,sans-serif}'+
+   '#joyBox .c{background:#0c1522;color:#dbe8f5;border:1px solid #35506e;border-radius:12px;width:min(560px,94vw);max-height:92vh;overflow:auto;padding:14px}'+
+   '#joyBox h3{margin:0 0 4px;font-size:16px}#joyBox .s{opacity:.7;margin-bottom:10px;line-height:1.35}'+
+   '#joyBox .r{display:grid;grid-template-columns:1fr 82px 44px 1fr 66px;gap:6px;align-items:center;margin:5px 0}'+
+   '#joyBox .rb{display:grid;grid-template-columns:1fr 82px 66px;gap:6px;align-items:center;margin:5px 0}'+
+   '#joyBox select,#joyBox button{background:#15243a;color:#dbe8f5;border:1px solid #35506e;border-radius:6px;padding:6px;font:inherit}'+
+   '#joyBox .bar{height:10px;background:#15243a;border-radius:5px;position:relative;overflow:hidden}#joyBox .bar i{position:absolute;top:0;bottom:0;width:4px;background:#4fc3f7;left:50%}'+
+   '#joyBox .h{margin:12px 0 2px;opacity:.6;font-size:11px;letter-spacing:.1em}#joyBox .f{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}'; document.head.appendChild(s); }
+  function axOpts(n,sel){ let o='<option value="-1">— ninguno —</option>'; for(let i=0;i<n;i++) o+='<option value="'+i+'"'+(i===sel?' selected':'')+'>Eje '+i+'</option>'; return o; }
+  function btOpts(n,sel){ let o='<option value="-1">— ninguno —</option>'; for(let i=0;i<n;i++) o+='<option value="'+i+'"'+(i===sel?' selected':'')+'>Botón '+i+'</option>'; return o; }
+  function render(){
+    const gp=pad(); const na=gp?gp.axes.length:8, nb=gp?gp.buttons.length:16;
+    let h='<div class="c"><h3>Joystick / mando</h3><div class="s">'+(gp?('Detectado: <b>'+gp.id.replace(/</g,'')+'</b> · '+na+' ejes · '+nb+' botones'):'No se detecta ningún mando. Conéctalo y mueve un eje o pulsa un botón (el navegador no lo ve hasta entonces).')+'<br>Pulsa «Detectar» y mueve el eje o pulsa el botón que quieras asignar.</div>';
+    h+='<div class="h">EJES</div>';
+    AX.forEach(([k,n])=>{ const m=cfg.ax[k]; h+='<div class="r"><span>'+n+'</span><select data-ax="'+k+'">'+axOpts(na,m.i)+'</select><label><input type="checkbox" data-inv="'+k+'"'+(m.inv?' checked':'')+'> inv</label><div class="bar"><i id="jb_'+k+'"></i></div><button data-det="ax:'+k+'">Detectar</button></div>'; });
+    h+='<div class="h">BOTONES</div>';
+    BT.forEach(([k,n])=>{ h+='<div class="rb"><span>'+n+'</span><select data-bt="'+k+'">'+btOpts(nb,cfg.bt[k])+'</select><button data-det="bt:'+k+'">Detectar</button></div>'; });
+    h+='<div class="f"><button id="joyRst">Valores por defecto</button><button id="joyOk">Cerrar</button></div></div>';
+    box.innerHTML=h;
+    box.querySelectorAll('[data-ax]').forEach(e=>e.onchange=()=>{ cfg.ax[e.dataset.ax].i=+e.value; st.thr=null; save(); });
+    box.querySelectorAll('[data-inv]').forEach(e=>e.onchange=()=>{ cfg.ax[e.dataset.inv].inv=e.checked?1:0; save(); });
+    box.querySelectorAll('[data-bt]').forEach(e=>e.onchange=()=>{ cfg.bt[e.dataset.bt]=+e.value; save(); });
+    box.querySelectorAll('[data-det]').forEach(e=>e.onclick=()=>{ const g=pad(); if(!g){ return; } const [t,k]=e.dataset.det.split(':'); learn={t,k,a0:g.axes.slice(),btn:e}; e.textContent='…mueve/pulsa'; });
+    box.querySelector('#joyOk').onclick=close;
+    box.querySelector('#joyRst').onclick=()=>{ cfg=JSON.parse(JSON.stringify(DEF)); st.thr=null; save(); render(); };
+  }
+  function tick(){
+    const gp=pad(); if(!gp||!box) return;
+    AX.forEach(([k])=>{ const v=val(gp,k); const el=document.getElementById('jb_'+k); if(el&&v!==null) el.style.left=(50+Math.max(-1,Math.min(1,v))*48)+'%'; });
+    if(learn){
+      if(learn.t==='ax'){ let best=-1,bd=0.5; gp.axes.forEach((v,i)=>{ const d=Math.abs(v-learn.a0[i]); if(d>bd){bd=d;best=i;} }); if(best>=0){ cfg.ax[learn.k].i=best; st.thr=null; save(); learn=null; render(); } }
+      else { const i=gp.buttons.findIndex(b=>b.pressed); if(i>=0){ cfg.bt[learn.k]=i; save(); learn=null; render(); } }
+    }
+  }
+  function open(){ css(); if(box) return; box=document.createElement('div'); box.id='joyBox'; document.body.appendChild(box); box.addEventListener('pointerdown',e=>{ if(e.target===box) close(); }); render(); tmr=setInterval(tick,50); }
+  function close(){ clearInterval(tmr); if(box){ box.remove(); box=null; } learn=null; }
+  function init(){ const b=document.getElementById('btnSet'); if(!b||document.getElementById('btnJoy')) return; const n=document.createElement('button'); n.id='btnJoy'; n.textContent='Joystick'; n.onclick=open; b.parentNode.insertBefore(n,b.nextSibling);
+    window.addEventListener('gamepadconnected',()=>{ if(box) render(); }); }
+  return {apply,open,close,init};
+})();
+function applyGamepad(){ return JOY.apply(); }
+JOY.init();
 
 /* ==========================================================================
    ACTUACIÓN DE SUPERFICIES
    ========================================================================== */
+/* ==========================================================================
+   AYUDAS DE PILOTAJE (A400M v6) — capa sobre los mandos; la física no cambia.
+   · coordinación: pedal automático (anula el derrape; compensa la guiñada adversa)
+   · alas niveladas: al soltar el mando vuelve a 0° de alabeo (y limita el alabeo)
+   · compensador automático: al soltar el mando mantiene el cabeceo
+   · velocidad: recorta el recorrido de los mandos por encima de 150 kt
+   Todas se apagan en el suelo (la rotación depende del mando) y en las lecciones.
+   ========================================================================== */
+const SPHI=1, SP=1, SV=-1, SR=1, SQ=1;
+const KT_ASSIST = 1.94384;
+const ASSIST = (function(){
+  const K = { Sphi:SPHI, Sp:SP, Sv:SV, Sr:SR, Sq:SQ };
+  let tgt = null, idle = 0, bankLim = 35*DEG;
+  const G = { kb:1.2, kr:0, kl:2.2, kd:0.9, kt:0.0015, kq:3 };
+  function on(){ return !(typeof Lsn!=='undefined' && Lsn.idx>=0); }
+  function step(dt){
+    const out = { g:1, ail:0, rud:0, lim:1 };
+    const d = Settings.d; if(!d || !on()){ tgt = null; return out; }
+    const st = (typeof lastState!=='undefined' && lastState) ? lastState : null;
+    const air = st && !st.onGround && !ac.crashed;
+    const cas = st ? st.iasKt : 0;
+    if(d.aSpd && cas > 150) out.g = Math.max(0.5, 150/cas);
+    if(!air){ tgt = null; idle = 0; return out; }
+    const f = feel;
+    const touchAil = yokeActive || Gyro.on || Math.abs(f.cmd.aileron) > 0.04;
+    const touchEle = yokeActive || Gyro.on || Math.abs(f.cmd.elevator) > 0.04;
+    const touchRud = pedalActive || Math.abs(f.cmd.rudder) > 0.05;
+    const V = Math.max(25, cas/KT_ASSIST);
+    if(d.aLevel){
+      const phi = ac.phi*K.Sphi;
+      if(!touchAil && Math.abs(phi) < 70*DEG){
+        out.ail = clamp(( -G.kl*phi - G.kd*ac.p*K.Sp ) * 1, -0.7, 0.7);
+      } else if(touchAil && Math.abs(phi) > bankLim && Math.sign(f.cmd.aileron) === Math.sign(phi)){
+        out.lim = 1 - clamp((Math.abs(phi)-bankLim)/(15*DEG), 0, 1);
+      }
+    }
+    if(d.aCoord && !touchRud){
+      const beta = (ac.v*K.Sv) / V;
+      out.rud = clamp(( -G.kb*beta - G.kr*ac.r*K.Sr ) * 1, -0.6, 0.6);
+    }
+    if(d.aTrim){
+      if(touchEle){ tgt = null; idle = 0; }
+      else {
+        idle += dt;
+        if(tgt === null && idle > 0.8 && Math.abs(ac.q) < 0.04) tgt = clamp(cas, 110, 300);
+        if(tgt !== null){
+          const e = (cas - tgt) * G.kt - ac.q*K.Sq * G.kq;
+          f.trim.elevator = clamp(f.trim.elevator + e*dt, -0.5, 0.5);
+        }
+      }
+    } else { tgt = null; }
+    return out;
+  }
+  const BTN = { aCoord:'asCoord', aLevel:'asLevel', aTrim:'asTrim', aSpd:'asSpd' };
+  let lastOn = null;
+  function ui(){
+    const o = on(); const d = Settings.d;
+    for(const k in BTN){ const b = $(BTN[k]); if(!b) continue; b.classList.toggle('on', !!d[k] && o); b.classList.toggle('dis', !o); }
+    if(o !== lastOn){ lastOn = o; const n = $('asNote'); if(n) n.textContent = o ? '' : 'Ayudas apagadas en lección'; }
+  }
+  function toggle(k){ Settings.d[k] = !Settings.d[k]; Settings.save(); ui(); }
+  [['asCoord','aCoord'],['asLevel','aLevel'],['asTrim','aTrim'],['asSpd','aSpd']].forEach(([id,k])=>{ const b=$(id); if(b) b.addEventListener('click', ()=>ASSIST.toggle(k)); });
+  return { step, ui, toggle, on, G };
+})();
+
+/* ==========================================================================
+   INSTRUMENTOS v7 · A400M — pantallas planas tipo cabina de cristal
+   (mismas ocho celdas y mismos datos; solo cambia cómo se dibujan)
+   ========================================================================== */
+const GL = { bg:'#04080d', line:'#1f3548', cy:'#34d6ff', gr:'#5dffb0', am:'#ffb41f', rd:'#ff4b4b', mg:'#ff5fd6', tx:'#e6f2fb', dim:'#6f869b', sky:'#1d6bb5', gnd:'#6e4a2a' };
+const GLF = '"SF Pro Text","Segoe UI","Inter","Helvetica Neue",system-ui,sans-serif';
+const GLM = '"SF Mono","Cascadia Mono","Roboto Mono",ui-monospace,Consolas,monospace';
+function glTile(cv, title){
+  const ctx = cv.getContext('2d'); ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0,0,cv.width,cv.height);
+  const S = cv.width;
+  ctx.fillStyle = GL.bg; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(4,4,S-8,S-8,14) : ctx.rect(4,4,S-8,S-8); ctx.fill();
+  ctx.lineWidth = 3; ctx.strokeStyle = GL.line; ctx.stroke();
+  if(title){ ctx.fillStyle = GL.cy; ctx.font = `600 ${S*0.065}px ${GLF}`; ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillText(title, 18, 14); }
+  return { ctx, S };
+}
+function glBox(ctx, x, y, w, h, txt, col, size){
+  ctx.fillStyle = '#000'; ctx.fillRect(x,y,w,h); ctx.lineWidth = 3; ctx.strokeStyle = GL.am; ctx.strokeRect(x,y,w,h);
+  ctx.fillStyle = col||GL.gr; ctx.font = `700 ${size}px ${GLM}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(txt, x+w/2, y+h/2+1);
+}
+// cinta vertical genérica: val en el centro, 'span' unidades arriba y abajo
+function glTape(ctx, S, x0, w, val, span, step, lab, side, fmt){
+  const top = 44, bot = S-26, H = bot-top, mid = (top+bot)/2, ppu = H/(2*span);
+  ctx.save(); ctx.beginPath(); ctx.rect(x0, top, w, H); ctx.clip();
+  ctx.fillStyle = '#0a141e'; ctx.fillRect(x0, top, w, H);
+  const v0 = Math.floor((val-span)/step)*step;
+  ctx.font = `600 ${S*0.07}px ${GLM}`; ctx.textBaseline='middle'; ctx.fillStyle = GL.tx; ctx.strokeStyle = GL.tx; ctx.lineWidth = 2;
+  for(let v=v0; v<=val+span+step; v+=step){
+    const y = mid - (v-val)*ppu; const major = Math.round(v/step)%lab===0;
+    ctx.beginPath();
+    if(side==='r'){ ctx.moveTo(x0+w, y); ctx.lineTo(x0+w-(major?16:9), y); } else { ctx.moveTo(x0, y); ctx.lineTo(x0+(major?16:9), y); }
+    ctx.stroke();
+    if(major){ ctx.textAlign = side==='r' ? 'left':'right'; ctx.fillText(fmt?fmt(v):String(v), side==='r' ? x0+6 : x0+w-22, y); }
+  }
+  ctx.restore();
+  ctx.lineWidth = 2; ctx.strokeStyle = GL.line; ctx.strokeRect(x0, top, w, H);
+  return { top, bot, mid, ppu };
+}
+function gaugeASI(cv, kt){
+  const { ctx, S } = glTile(cv, 'SPD  kt');
+  const t = glTape(ctx, S, 22, 112, kt, 60, 10, 2, 'r', v=> v<0?'':String(v));
+  // franjas: sobrevelocidad VMO (rojo) y zona de pérdida (ámbar)
+  ctx.save(); ctx.beginPath(); ctx.rect(22, t.top, 112, t.bot-t.top); ctx.clip();
+  const yv = v => t.mid - (v-kt)*t.ppu;
+  ctx.fillStyle = GL.rd; ctx.fillRect(130, Math.min(yv(P.Vne), t.bot), 6, Math.max(0, t.bot - yv(P.Vne)) ? 0 : 0);
+  ctx.fillStyle = GL.rd; { const y1 = yv(P.Vne+200), y2 = yv(P.Vne); ctx.fillRect(126, y1, 8, y2-y1); }
+  ctx.fillStyle = GL.am; { const y1 = yv(P.Vs0*1.0), y2 = yv(0); ctx.fillRect(126, y1, 8, y2-y1); }
+  ctx.fillStyle = GL.gr; { const y1 = yv(P.Vs1*1.3), y2 = yv(P.Vs1); ctx.fillRect(126, y1, 4, y2-y1); }
+  ctx.restore();
+  ctx.fillStyle = GL.mg; ctx.beginPath(); ctx.moveTo(134, t.mid); ctx.lineTo(152, t.mid-8); ctx.lineTo(152, t.mid+8); ctx.closePath(); ctx.fill();
+  glBox(ctx, 150, t.mid-20, 100, 40, String(Math.round(kt)), GL.gr, 30);
+  const m = (typeof lastState!=='undefined' && lastState) ? lastState.mach : 0;
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.06}px ${GLF}`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText('MACH', 158, t.mid+46);
+  ctx.fillStyle = GL.gr; ctx.font = `700 ${S*0.085}px ${GLM}`; ctx.fillText(m.toFixed(2), 158, t.mid+68);
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.06}px ${GLF}`; ctx.fillText('VMO '+Math.round(P.Vne), 158, t.top+16);
+}
+function gaugeATT(cv, pitchRad, rollRad){
+  const { ctx, S } = glTile(cv, '');
+  const cx = S/2, cy = S/2+14, r = S*0.40;
+  ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(14,14,S-28,S-28,10) : ctx.rect(14,14,S-28,S-28); ctx.clip();
+  ctx.translate(cx,cy); ctx.rotate(-rollRad);
+  const ppd = S*0.0105*3.2, yo = pitchRad*RAD*ppd;
+  ctx.translate(0,yo);
+  ctx.fillStyle = GL.sky; ctx.fillRect(-S,-S*2,S*2,S*2);
+  ctx.fillStyle = GL.gnd; ctx.fillRect(-S,0,S*2,S*2);
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-S,0); ctx.lineTo(S,0); ctx.stroke();
+  ctx.fillStyle = '#fff'; ctx.font = `600 ${S*0.055}px ${GLM}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(let d=-30; d<=30; d+=5){ if(!d) continue; const y = -d*ppd, w = d%10===0 ? 56 : 28; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(-w,y); ctx.lineTo(w,y); ctx.stroke(); if(d%10===0){ ctx.fillText(String(Math.abs(d)), -w-18, y); ctx.fillText(String(Math.abs(d)), w+18, y); } }
+  ctx.restore();
+  // escala de alabeo fija y puntero
+  ctx.save(); ctx.translate(cx,cy); const rr = S*0.40;
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
+  for(const d of [-45,-30,-20,-10,0,10,20,30,45]){ const a = (d-90)*DEG, L = (d%30===0)?14:9; ctx.beginPath(); ctx.moveTo(Math.cos(a)*rr, Math.sin(a)*rr); ctx.lineTo(Math.cos(a)*(rr-L), Math.sin(a)*(rr-L)); ctx.stroke(); }
+  ctx.save(); ctx.rotate(-rollRad); ctx.fillStyle = GL.am; ctx.beginPath(); ctx.moveTo(0,-rr+2); ctx.lineTo(-9,-rr+20); ctx.lineTo(9,-rr+20); ctx.closePath(); ctx.fill(); ctx.restore();
+  ctx.restore();
+  // símbolo de avión
+  ctx.save(); ctx.translate(cx,cy); ctx.strokeStyle = '#000'; ctx.lineWidth = 9; ctx.lineJoin='round';
+  const wing = ()=>{ ctx.beginPath(); ctx.moveTo(-82,0); ctx.lineTo(-30,0); ctx.lineTo(-30,12); ctx.moveTo(82,0); ctx.lineTo(30,0); ctx.lineTo(30,12); ctx.stroke(); };
+  wing(); ctx.strokeStyle = GL.am; ctx.lineWidth = 5; wing();
+  ctx.fillStyle = GL.am; ctx.fillRect(-4,-4,8,8); ctx.restore();
+  ctx.fillStyle = GL.cy; ctx.font = `600 ${S*0.06}px ${GLF}`; ctx.textAlign='left'; ctx.textBaseline='top'; ctx.fillText('ATT', 20, 18);
+}
+function gaugeALT(cv, ft){
+  const { ctx, S } = glTile(cv, 'ALT  ft');
+  const t = glTape(ctx, S, 160, 118, ft, 400, 100, 2, 'l', v=> v<0?'':String(v));
+  ctx.fillStyle = GL.mg; ctx.beginPath(); ctx.moveTo(160, t.mid); ctx.lineTo(142, t.mid-8); ctx.lineTo(142, t.mid+8); ctx.closePath(); ctx.fill();
+  glBox(ctx, 20, t.mid-20, 124, 40, String(Math.round(ft/10)*10), GL.gr, 28);
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.06}px ${GLF}`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.fillText('QNH', 24, t.mid+46);
+  ctx.fillStyle = GL.cy; ctx.font = `700 ${S*0.075}px ${GLM}`; ctx.fillText('1013', 24, t.mid+68);
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.06}px ${GLF}`; ctx.fillText('FL '+String(Math.round(ft/100)).padStart(3,'0'), 24, t.top+16);
+}
+function gaugeTC(cv, rollRate, slip){
+  const { ctx, S } = glTile(cv, 'COORD');
+  const cx = S/2;
+  // bola de derrape
+  ctx.fillStyle = '#0a141e'; ctx.fillRect(40, 96, S-80, 44); ctx.strokeStyle = GL.line; ctx.lineWidth = 2; ctx.strokeRect(40, 96, S-80, 44);
+  ctx.strokeStyle = GL.tx; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(cx-22,96); ctx.lineTo(cx-22,140); ctx.moveTo(cx+22,96); ctx.lineTo(cx+22,140); ctx.stroke();
+  ctx.fillStyle = Math.abs(slip) > 0.4 ? GL.am : GL.gr; ctx.beginPath(); ctx.arc(cx + clamp(slip,-1,1)*(S/2-70), 118, 17, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.055}px ${GLF}`; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText('DERRAPE', cx, 82);
+  // tasa de alabeo
+  const rr = clamp(rollRate*RAD, -20, 20);
+  ctx.fillStyle = '#0a141e'; ctx.fillRect(40, 190, S-80, 30); ctx.strokeRect(40, 190, S-80, 30);
+  ctx.fillStyle = GL.cy; ctx.fillRect(cx, 194, rr/20*(S/2-44), 22);
+  ctx.strokeStyle = GL.tx; ctx.beginPath(); ctx.moveTo(cx,186); ctx.lineTo(cx,224); ctx.stroke();
+  ctx.fillStyle = GL.dim; ctx.fillText('TASA ALABEO °/s', cx, 176);
+  ctx.fillStyle = GL.gr; ctx.font = `700 ${S*0.08}px ${GLM}`; ctx.fillText((rr>=0?'+':'')+rr.toFixed(0), cx, 252);
+}
+function gaugeHDG(cv, psi){
+  const { ctx, S } = glTile(cv, 'HDG');
+  const deg = ((psi*RAD)%360+360)%360, cx = S/2, cy = S*0.84, R = S*0.64;
+  ctx.save(); ctx.beginPath(); ctx.rect(8,34,S-16,S-42); ctx.clip();
+  ctx.strokeStyle = GL.tx; ctx.fillStyle = GL.tx; ctx.lineWidth = 2; ctx.font = `600 ${S*0.065}px ${GLM}`; ctx.textAlign='center'; ctx.textBaseline='middle';
+  for(let k=-45; k<=45; k+=5){
+    const h = Math.round(deg/5)*5 + k, a = (h-deg-90)*DEG, major = h%10===0;
+    ctx.beginPath(); ctx.moveTo(cx+Math.cos(a)*R, cy+Math.sin(a)*R); ctx.lineTo(cx+Math.cos(a)*(R-(major?16:9)), cy+Math.sin(a)*(R-(major?16:9))); ctx.stroke();
+    if(h%30===0){ const hh = ((h%360)+360)%360; const t = hh===0?'N':hh===90?'E':hh===180?'S':hh===270?'W':String(hh/10); ctx.fillText(t, cx+Math.cos(a)*(R-34), cy+Math.sin(a)*(R-34)); }
+  }
+  ctx.restore();
+  ctx.strokeStyle = GL.line; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, cy, R, -135*DEG, -45*DEG); ctx.stroke();
+  ctx.fillStyle = GL.am; ctx.beginPath(); ctx.moveTo(cx, cy-R-2); ctx.lineTo(cx-9, cy-R-18); ctx.lineTo(cx+9, cy-R-18); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = GL.mg; ctx.beginPath(); ctx.moveTo(cx, cy-44); ctx.lineTo(cx-14, cy-8); ctx.lineTo(cx, cy-16); ctx.lineTo(cx+14, cy-8); ctx.closePath(); ctx.fill();
+  glBox(ctx, cx-40, 40, 80, 34, String(Math.round(deg)%360).padStart(3,'0'), GL.gr, 24);
+}
+function gaugeVSI(cv, fpm){
+  const { ctx, S } = glTile(cv, 'V/S  fpm');
+  const top = 48, bot = S-30, mid = (top+bot)/2, H = (bot-top)/2, x = 70;
+  const y = v => mid - clamp(v, -2500, 2500)/2500*H;
+  ctx.fillStyle = '#0a141e'; ctx.fillRect(x-30, top, 60, bot-top); ctx.strokeStyle = GL.line; ctx.lineWidth = 2; ctx.strokeRect(x-30, top, 60, bot-top);
+  ctx.strokeStyle = GL.tx; ctx.fillStyle = GL.tx; ctx.font = `600 ${S*0.06}px ${GLM}`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.lineWidth = 2;
+  for(const v of [-2000,-1500,-1000,-500,0,500,1000,1500,2000]){ const yy = y(v); ctx.beginPath(); ctx.moveTo(x+30, yy); ctx.lineTo(x+(v%1000===0?12:20), yy); ctx.stroke(); if(v%1000===0) ctx.fillText(String(Math.abs(v)/1000), x+34, yy); }
+  const col = Math.abs(fpm) > 1800 ? GL.am : GL.gr;
+  ctx.strokeStyle = col; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x-28, mid); ctx.lineTo(x+28, y(fpm)); ctx.stroke();
+  glBox(ctx, 150, mid-20, 128, 40, String(Math.round(fpm/10)*10), col, 26);
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.055}px ${GLF}`; ctx.textAlign='center'; ctx.fillText(fpm>=50?'ASCENSO':fpm<=-50?'DESCENSO':'NIVEL', 214, mid+44);
+}
+function glBar(ctx, S, title, val, max, lims, unit, fmt){
+  const x = 54, w = 48, top = 50, bot = S-34, H = bot-top;
+  const y = v => bot - clamp(v/max,0,1)*H;
+  ctx.fillStyle = '#0a141e'; ctx.fillRect(x, top, w, H); ctx.strokeStyle = GL.line; ctx.lineWidth = 2; ctx.strokeRect(x, top, w, H);
+  for(const [a,b,c] of lims){ ctx.fillStyle = c; ctx.globalAlpha = .28; ctx.fillRect(x, y(b), w, y(a)-y(b)); ctx.globalAlpha = 1; }
+  let col = GL.gr; for(const [a,b,c] of lims){ if(val>=a && val<=b) col = c; } if(val>lims[lims.length-1][1]) col = lims[lims.length-1][2];
+  ctx.fillStyle = col; ctx.fillRect(x+6, y(val), w-12, bot-y(val));
+  ctx.strokeStyle = GL.tx; ctx.fillStyle = GL.tx; ctx.font = `600 ${S*0.055}px ${GLM}`; ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.lineWidth = 2;
+  const st = max/5; for(let v=0; v<=max+1; v+=st){ ctx.beginPath(); ctx.moveTo(x+w, y(v)); ctx.lineTo(x+w+10, y(v)); ctx.stroke(); ctx.fillText(fmt?fmt(v):String(Math.round(v)), x+w+14, y(v)); }
+  glBox(ctx, 168, 110, 110, 44, (fmt?fmt(val):String(Math.round(val))), col, 28);
+  ctx.fillStyle = GL.dim; ctx.font = `600 ${S*0.06}px ${GLF}`; ctx.textAlign='center'; ctx.fillText(unit, 223, 174);
+}
+function gaugeRPM(cv, rpm){
+  const { ctx, S } = glTile(cv, 'NG');
+  glBar(ctx, S, 'NG', rpm, 110, [[0,50,GL.dim],[50,100,GL.gr],[100,104,GL.am],[104,110,GL.rd]], '% NG');
+}
+function gaugeEGT(cv, egt){
+  const { ctx, S } = glTile(cv, 'ITT');
+  glBar(ctx, S, 'ITT', egt, 900, [[0,300,GL.dim],[300,690,GL.gr],[690,750,GL.am],[750,900,GL.rd]], '°C ITT', v=>String(Math.round(v)));
+}
+
+/* ==========================================================================
+   MEJORAS TÁCTILES (v10): ayuda visual de aproximación, pausa automática, vibración,
+   modo una mano con panel de lo esencial, gráficos bajos y zona muerta del giroscopio.
+   La física no cambia.
+   ========================================================================== */
+const TOUCH = (function(){
+  const GFXKEY = 'a400m_gfx';
+  let inited = false, tNext = 0, lastVib = 0, prevGround = null, prevVs = 0, la = null, ess = null;
+  function css(){
+    const s = document.createElement('style'); s.textContent = `
+#landAid{position:absolute; right:8px; top:240px; width:136px; z-index:9; pointer-events:none; padding:5px 6px 6px;
+  background:rgba(6,10,16,.78); border:1px solid var(--accent); border-radius:8px; font-family:var(--mono,monospace); color:var(--ink); display:none}
+#landAid.show{display:block}
+#landAid .laT{font:700 8px var(--mono,monospace); letter-spacing:1.2px; color:var(--accent); text-transform:uppercase}
+#landAid .laSpd{display:flex; align-items:baseline; gap:4px; margin-top:2px}
+#landAid .laSpd small{font:700 8px var(--mono,monospace); color:var(--ink2); letter-spacing:1px}
+#landAid .laSpd b{font:800 34px/1 var(--mono,monospace); color:var(--accent)}
+#landAid .laNow{font:700 10px var(--mono,monospace); margin:1px 0 3px}
+#landAid canvas{width:100%; display:block; border-radius:5px; background:#04070b}
+#landAid .laTx{font:700 9.5px/1.35 var(--mono,monospace); margin-top:3px; color:var(--ink)}
+#landAid .ok{color:var(--ok,#3fd17f)} #landAid .mid{color:var(--warn,#ffb41f)} #landAid .bad{color:var(--bad,#ff5a4a)}
+#pauseTag{pointer-events:auto !important; cursor:pointer}
+#essPanel{display:none; flex:0 0 31%; flex-direction:column; gap:3px; min-width:0; padding:5px 6px;
+  background:var(--panel2); border:1px solid var(--bd); border-radius:9px}
+#essPanel div{flex:1; display:flex; align-items:baseline; justify-content:space-between; gap:4px; font-family:var(--mono,monospace);
+  border-bottom:1px solid rgba(255,255,255,.06)}
+#essPanel div:last-child{border-bottom:0}
+#essPanel span{font:700 8px var(--mono,monospace); color:var(--ink2); letter-spacing:1px}
+#essPanel b{font:800 22px/1 var(--mono,monospace); color:var(--accent)}
+body.one #gaugePanel{display:none}
+body.one #essPanel{display:flex}
+body.one #ctrlFlight{flex:1 1 0; min-width:0}
+body.one #ctrlEngine{flex:0 0 33%; min-width:0}
+body.one #ctrlEngine .levers{display:none}
+body.one #pedalArea{display:none}
+body.one #ctrlOverlay .detRow{flex-wrap:wrap}
+body.one #ctrlOverlay .detRow button{flex:1 1 44%; min-height:46px; font-size:11px !important; letter-spacing:.2px !important}
+body.one #ctrlOverlay .yokeArea{height:96px}
+body.oneL #ctrlOverlay{flex-direction:row-reverse}
+body.one #landAid{top:70px; right:auto; left:8px}
+body.one #stage{margin-bottom:-72px}
+body.one #ctrlOverlay{position:relative; z-index:6}
+`; document.head.appendChild(s);
+  }
+  function dom(){
+    const pt = $('pauseTag');
+    if(pt && !$('landAid')){
+      const d = document.createElement('div'); d.id = 'landAid';
+      d.innerHTML = '<div class="laT">Aproximación · pista 36</div>'+
+        '<div class="laSpd"><b id="laTgt">--</b><small>KT<br>OBJETIVO</small></div><div class="laNow" id="laNow"></div>'+
+        '<canvas id="laCv" width="260" height="150"></canvas>'+
+        '<div class="laTx" id="laLoc"></div><div class="laTx" id="laGs"></div><div class="laTx" id="laDist" style="color:var(--ink2)"></div>';
+      pt.parentNode.appendChild(d);
+    }
+    la = { box:$('landAid'), tgt:$('laTgt'), now:$('laNow'), cv:$('laCv'), loc:$('laLoc'), gs:$('laGs'), dist:$('laDist') };
+    const co = $('ctrlOverlay');
+    if(co && !$('essPanel')){
+      const e = document.createElement('div'); e.id = 'essPanel';
+      e.innerHTML = '<div><span>VEL kt</span><b id="esIas">--</b></div><div><span>ALT ft</span><b id="esAlt">--</b></div>'+
+                    '<div><span>V/S fpm</span><b id="esVs">--</b></div><div><span>RUMBO °</span><b id="esHdg">--</b></div>'+
+                    '<div><span>GAS</span><b id="esThr" style="font-size:16px">--</b></div>';
+      co.insertBefore(e, co.firstChild);
+    }
+    ess = { ias:$('esIas'), alt:$('esAlt'), vs:$('esVs'), hdg:$('esHdg'), thr:$('esThr') };
+  }
+  function drawCross(locN, gsN, col){
+    const cv = la.cv, g = cv.getContext('2d'), W = cv.width, H = cv.height, cx = W/2, cy = H/2;
+    g.clearRect(0,0,W,H);
+    g.strokeStyle = 'rgba(160,190,210,.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(10,cy); g.lineTo(W-10,cy); g.moveTo(cx,8); g.lineTo(cx,H-8); g.stroke();
+    g.fillStyle = 'rgba(160,190,210,.55)';
+    for(const k of [-1,-.5,.5,1]){ g.fillRect(cx+k*(W/2-18)-1.5, cy-7, 3, 14); g.fillRect(cx-7, cy+k*(H/2-14)-1.5, 14, 3); }
+    g.strokeStyle = 'rgba(255,255,255,.7)'; g.lineWidth = 3; g.strokeRect(cx-9, cy-9, 18, 18);
+    const px = cx + locN*(W/2-18), py = cy + gsN*(H/2-14);
+    g.fillStyle = col; g.beginPath(); g.arc(px, py, 11, 0, 6.2832); g.fill();
+    g.strokeStyle = '#000'; g.lineWidth = 2; g.stroke();
+  }
+  function landUpdate(st){
+    const ok = Settings.d.aLand && ASSIST.on() && !st.onGround && st.altFt < 2600;
+    const dx = AIM_X - st.x, hd = dHdg(hdgOf(st), 0);
+    const show = ok && dx > 120 && dx < 9500 && Math.abs(st.z) < 2800 && Math.abs(hd) < 85;
+    la.box.classList.toggle('show', !!show);
+    if(!show) return;
+    const vapp = P.Vapp, dv = st.iasKt - vapp;
+    la.tgt.textContent = String(Math.round(vapp));
+    const cs = Math.abs(dv) <= 5 ? 'ok' : Math.abs(dv) <= 12 ? 'mid' : 'bad';
+    la.now.className = 'laNow ' + cs;
+    la.now.textContent = 'ahora ' + Math.round(st.iasKt) + (Math.abs(dv) <= 5 ? ' · OK' : dv > 0 ? ' · REDUCE ▼' : ' · AÑADE ▲');
+    const ang = Math.atan2(st.z, dx)*RAD;                       // desvío lateral en grados (+ = al este de la pista)
+    const gsA = glideAngle(st);
+    const gsE = gsA == null ? 0 : gsA - 3;                       // + = alto
+    const lN = clamp(-ang/5, -1, 1), gN = clamp(gsE/1.5, -1, 1);
+    const worst = Math.max(Math.abs(ang)/5, Math.abs(gsE)/1.5);
+    const col = worst < 0.3 ? '#3fd17f' : worst < 0.7 ? '#ffb41f' : '#ff5a4a';
+    drawCross(lN, gN, col);
+    const lm = Math.round(Math.abs(st.z));
+    la.loc.className = 'laTx ' + (Math.abs(ang) < 1.5 ? 'ok' : Math.abs(ang) < 3.5 ? 'mid' : 'bad');
+    la.loc.textContent = Math.abs(ang) < 1.0 ? 'EN EJE' : (st.z > 0 ? '◄ IZQUIERDA ' : 'DERECHA ► ') + lm + ' m';
+    la.gs.className = 'laTx ' + (Math.abs(gsE) < 0.5 ? 'ok' : Math.abs(gsE) < 1.0 ? 'mid' : 'bad');
+    la.gs.textContent = gsA == null ? '' : (Math.abs(gsE) < 0.3 ? 'EN SENDA ' : gsE > 0 ? 'ALTO ▼ ' : 'BAJO ▲ ') + gsA.toFixed(1).replace('.',',') + '° / 3°';
+    la.dist.textContent = (dx/1000).toFixed(1).replace('.',',') + ' km · RUMBO ' + String(Math.round(hdgOf(st))%360).padStart(3,'0') + '°';
+  }
+  function essUpdate(st){
+    ess.ias.textContent = Math.round(st.iasKt); ess.alt.textContent = Math.round(st.altFt/10)*10;
+    ess.vs.textContent = Math.round(st.vsFpm/10)*10; ess.hdg.textContent = String(Math.round(hdgOf(st))%360).padStart(3,'0');
+    ess.thr.textContent = Math.round((ac.controls.throttle||0)*100) + '% · ' + (($('valFlap')||{}).textContent||'');
+  }
+  function vibe(st, now){
+    if(!Settings.d.aVib || !navigator.vibrate || paused) return;
+    if((st.stallWarn || st.stalled) && !st.onGround && now - lastVib > 700){ navigator.vibrate([90,50,90]); lastVib = now; }
+    if(prevGround === false && st.onGround){ navigator.vibrate(prevVs < -450 ? [140] : [45]); }
+    prevGround = !!st.onGround; prevVs = st.vsFpm;
+  }
+  function applyMode(){
+    const m = Settings.d.aOne || 'off';
+    document.body.classList.toggle('one', m !== 'off'); document.body.classList.toggle('oneL', m === 'left');
+    const b = $('btnOne'); if(b){ b.classList.toggle('on', m !== 'off'); b.textContent = m==='off' ? '1 MANO' : m==='right' ? '1 MANO ▶' : '◀ 1 MANO'; }
+    try{ resizeAll(); }catch(e){}
+  }
+  function cycleOne(){
+    const o = ['off','right','left']; const n = o[(o.indexOf(Settings.d.aOne||'off')+1)%3];
+    Settings.d.aOne = n;
+    if(n !== 'off'){ Settings.d.aCoord = true; Settings.d.aLevel = true; }   // sin pedales, el timón automático hace falta
+    Settings.save(); applyMode(); try{ ASSIST.ui(); }catch(e){}
+  }
+  function init(){
+    inited = true; css(); dom(); applyMode();
+    const _a = Settings.apply.bind(Settings); Settings.apply = function(){ _a(); applyMode(); };
+    const b = $('btnOne'); if(b) b.addEventListener('click', cycleOne);
+    const pt = $('pauseTag'); if(pt) pt.addEventListener('click', ()=>{ if(paused) togglePause(); });
+    const auto = ()=>{ if(Settings.d.aPause && !paused && Lsn.state !== 'brief' && Lsn.state !== 'done'){ setPaused(true); const t = $('pauseTag'); if(t) t.textContent = 'PAUSA · toca para seguir'; } };
+    document.addEventListener('visibilitychange', ()=>{ if(document.hidden) auto(); });
+    window.addEventListener('pagehide', auto);
+  }
+  function tick(st){
+    if(!inited) init();
+    const now = performance.now();
+    if(!paused){ const t = $('pauseTag'); if(t && t.textContent !== 'PAUSA') t.textContent = 'PAUSA'; }
+    vibe(st, now);
+    if(now < tNext) return; tNext = now + 160;
+    landUpdate(st);
+    if(document.body.classList.contains('one')) essUpdate(st);
+  }
+  function setGfx(low){ try{ if(low) localStorage.setItem(GFXKEY,'low'); else localStorage.removeItem(GFXKEY); }catch(e){} location.reload(); }
+  return { tick, cycleOne, setGfx, init, applyMode };
+})();
+
 function applyFeel(dt){
   const f = feel, c = ac.controls;
+  const A = ASSIST.step(dt);
   f.surf.elevator = feelActuate(f.surf.elevator,
-      clamp(feelShape(f.cmd.elevator) + f.trim.elevator, -1, 1),
+      clamp(feelShape(f.cmd.elevator*A.g) + f.trim.elevator, -1, 1),
       f.rate.elevator, f.tau, dt);
-  f.surf.aileron = feelActuate(f.surf.aileron, feelShape(f.cmd.aileron),
+  f.surf.aileron = feelActuate(f.surf.aileron, clamp(feelShape(f.cmd.aileron*A.g*A.lim) + A.ail, -1, 1),
       f.rate.aileron, f.tau*0.9, dt);
-  f.surf.rudder = feelActuate(f.surf.rudder, feelShape(f.cmd.rudder),
+  f.surf.rudder = feelActuate(f.surf.rudder, clamp(feelShape(f.cmd.rudder*A.g) + A.rud, -1, 1),
       f.rate.rudder, f.tau*0.85, dt);
   for(let i=0;i<4;i++) f.surf.th[i] = feelActuate(f.surf.th[i], clamp(f.cmd.th[i],0,1), f.rate.throttle, 0.08, dt);
 
@@ -4120,6 +4682,17 @@ function toggleSound(){
   Settings.d.sound = on; Settings.save();
 }
 /* viento desde la interfaz (m/s: este, norte→frontal) */
+/* TAWS: mira 24 s por delante; avisa si la trayectoria corta el terreno (montañas desde ~6 km de la base) */
+function tawsCheck(st){
+  if(st.crashed || st.onGround || !TERRAIN_H) return '';
+  if(st.gearPos > 0.5 && st.iasKt < 175) return '';        // en final con tren fuera no molesta
+  const gs = st.gsKt/KT, vs = st.vsFpm/196.85, cx = Math.cos(st.trk), cz = Math.sin(st.trk);
+  for(let t = 3; t <= 24; t += 3){
+    const px = st.x + cx*gs*t, pz = st.z + cz*gs*t, alt = st.y + vs*t;
+    if(alt - terrH(pz,px) < 60) return t <= 9 ? 'TERRENO · ¡SUBE! ¡SUBE!' : 'TERRENO por delante';
+  }
+  return '';
+}
 function setWindUI(e, n){
   $('slWindVe').value = e; $('slWindVn').value = n;
   $('slWindVe').dispatchEvent(new Event('input'));
@@ -4233,7 +4806,7 @@ const Crash = {
   start(st){
     this.on = true; this.t = 0;
     const td = st.td;
-    const cause = (st.terrM||0) > 3 ? 'IMPACTO CONTRA EL TERRENO' : 'IMPACTO';
+    const cause = (st.terrM||0) > 3 ? 'IMPACTO CONTRA EL TERRENO · cota '+Math.round(st.terrM*3.2808).toLocaleString('es-ES')+' ft' : 'IMPACTO';
     $('crashTxt').innerHTML = cause + (td ? '<br>'+Math.round(td.ias)+' kt · '+Math.round(td.vs)+' fpm · alabeo '+Math.round(td.phi)+'°' : '');
     $('crash').classList.add('show');
     if(!this.geo) this.geo = new THREE.SphereGeometry(1, 8, 6);
@@ -4346,6 +4919,7 @@ const Info = {
 
 function loop(now){
   requestAnimationFrame(loop);
+  if(GFXLOW){ if(now - (loop._t||0) < 30) return; loop._t = now; }
 
   let dt = (now - last)/1000;
   last = now;
@@ -4378,6 +4952,8 @@ function loop(now){
   }
   if(!lastState) lastState = ac.state();
   updatePapi(lastState);
+  ASSIST.ui();
+  TOUCH.tick(lastState);
   if(!paused) apt.update(dt);
   Snd.update(lastState, paused);
 
@@ -4432,7 +5008,9 @@ function loop(now){
     if(ckTimer > 0.5){ ckTimer = 0; if($('checklist').style.display === 'flex') Checklist.render(); }
 
     const al = $('alert');
+    const tw = tawsCheck(st);
     if(st.alert){ al.textContent = '⚠ '+st.alert; al.classList.add('show'); }
+    else if(tw){ al.textContent = '⚠ '+tw; al.classList.add('show'); }
     else al.classList.remove('show');
   }
 
@@ -4454,19 +5032,26 @@ function sizeGauges(){
   document.documentElement.style.setProperty('--gs', g + 'px');
   gp.style.gap = gap + 'px'; gp.style.padding = pad + 'px';
 }
+/* Campo de visión: 62° vertical como máximo, pero nunca más de 82° horizontales (evita la deformación en monitores y tele) */
+function fitFov(a){
+  const v = 62, hMax = 82, h = 2*Math.atan(Math.tan(v*Math.PI/360)*a)*180/Math.PI;
+  return h > hMax ? 2*Math.atan(Math.tan(hMax*Math.PI/360)/a)*180/Math.PI : v;
+}
 function resizeAll(){
   sizeGauges();
   updateStickGeom();
   const wrap = $('cockpitWrap');
   const w = Math.max(1, wrap.clientWidth);
   const h = Math.max(1, wrap.clientHeight);
-  const dpr = Math.min(2, window.devicePixelRatio||1);
+  const dpr = gfxDpr();
 
   renderer.setPixelRatio(dpr);
   renderer.setSize(w, h, false);
 
   camera.aspect = w/h;
+  camera.fov = fitFov(w/h);
   camera.updateProjectionMatrix();
+  cockpitNose.scale.setScalar(Math.tan(camera.fov*Math.PI/360)/Math.tan(31*Math.PI/180));   // la cabina conserva su encuadre
 
   $('mapToggle').style.top = ($('mapBox').offsetHeight + 12) + 'px';
   $('btnViewFloat').style.top = $('mapToggle').style.top;
@@ -4675,6 +5260,7 @@ const Lsn = {
     if(this.cur.start) this.cur.start(this.L, st);
     this.L.track = [{ x:st.x, z:st.z, alt:st.altFt, t:0 }]; this._tk = 0;
     Coach.reset(); Radio.start(this.cur.radio);
+    Exceed.reset(this.L);
     this.state = 'run'; setPaused(false);
     if(window.innerWidth < 700) $('lessonBox').classList.add('min');
     $('lsGo').style.display = 'none'; $('lsRetry').style.display = '';
@@ -4691,6 +5277,7 @@ const Lsn = {
         if(k.gate(st, L)){ L.acc[i].g += dt; if(k.ok(st, L)) L.acc[i].o += dt; }
       });
       if(c.tick) c.tick(st, L, dt);
+      Exceed.update(L, st, dt);
       Coach.update(st, L, c, dt); Radio.update(st, L);
       this._tk = (this._tk||0) + dt;
       if(this._tk > 0.5){ this._tk = 0; L.track.push({ x:st.x, z:st.z, alt:st.altFt, t:L.te }); }
@@ -4763,6 +5350,7 @@ const Lsn = {
     let tips = fails.map(r=>'<li>'+r.k.tip+'</li>').join('');
     if(crashed) tips = '<li>Impacto: se evalúa en 50 %. Revisa velocidad vertical y actitud antes de tocar.</li>' + tips;
     $('dbTips').innerHTML = fails.length || crashed ? '<h4>Instructor</h4><ul>'+tips+'</ul>' : '<h4>Instructor</h4><p>Todos los criterios dentro de tolerancia. Pasa a la siguiente lección.</p>';
+    $('dbTips').innerHTML += Exceed.html(this.L);
     $('dbNext').style.display = this.idx < LESSONS.length-1 ? '' : 'none';
     $('debrief').style.display = 'flex';
     const hasTr = this.L && this.L.track && this.L.track.length > 3;
@@ -4775,11 +5363,48 @@ function closeDebrief(){ $('debrief').style.display = 'none'; }
 /* ==========================================================================
    AJUSTES PERSISTENTES, CALIBRACIÓN Y TOLERANCIAS
    ========================================================================== */
+/* Informe de excedencias (informativo, no puntúa). Solo límites públicos: TCDS EASA A.169 (VMO 300 kt, MMO 0,72, techo 35 000 ft, MTOW, MLW, toma ≤ 600 ft/min)
+   y el informe BEA-É A-2024-15-I (inversión en tierra ≤ 2 min acumulados). Los límites de motor/hélice (TGT, NH, NP; TCDS E.033 y P.012) no se evalúan: el simulador no modela esas magnitudes. */
+const Exceed = {
+  reset(L){ L.exc = { vmo:0, vmoMax:0, mmo:0, mmoMax:0, alt:0, altMax:0, rev:0, mtow:0, td:null, mlw:null, to:false }; },
+  update(L, st, dt){
+    const e = L.exc; if(!e) return;
+    if(st.iasKt > 300){ e.vmo += dt; e.vmoMax = Math.max(e.vmoMax, st.iasKt); }
+    if(st.mach > P.Mmo){ e.mmo += dt; e.mmoMax = Math.max(e.mmoMax, st.mach); }
+    if(st.altFt > LIM.ceilingFt){ e.alt += dt; e.altMax = Math.max(e.altMax, st.altFt); }
+    if(st.onGround && st.rev > 0.05) e.rev += dt;
+    if(st.liftoff && !e.to){ e.to = true; if(st.mass > LIM.MTOW) e.mtow = st.mass; }
+    if(st.td && e.td == null){ e.td = -st.td.vs; if(st.mass > LIM.MLW) e.mlw = st.mass; }
+  },
+  html(L){
+    const e = L.exc; if(!e) return '';
+    const r = [];
+    if(e.vmo > 0.5) r.push('VMO 300 kt superada '+fmt(e.vmo)+' s (máx. '+fmt(e.vmoMax)+' kt)');
+    if(e.mmo > 0.5) r.push('MMO 0,72 superado '+fmt(e.mmo)+' s (máx. M '+e.mmoMax.toFixed(2)+')');
+    if(e.alt > 0.5) r.push('Por encima de 35 000 ft '+fmt(e.alt)+' s (máx. '+fmt(e.altMax)+' ft)');
+    if(e.rev > 120) r.push('Inversión en tierra '+fmt(e.rev)+' s acumulados (máx. 2 min, FCOM según BEA-É)');
+    if(e.mtow) r.push('Despegue por encima de MTOW 137 500 kg ('+fmt(e.mtow)+' kg)');
+    if(e.mlw) r.push('Toma por encima de MLW 121 500 kg ('+fmt(e.mlw)+' kg)');
+    if(e.td != null && e.td > LIM.tdFpm) r.push('Toma a '+fmt(e.td)+' ft/min (límite de diseño 600 ft/min)');
+    return '<h4>Informe de excedencias</h4>' + (r.length ? '<ul><li>'+r.join('</li><li>')+'</li></ul>' : '<p>Sin excedencias de límites certificados.</p>');
+  }
+};
 const TOL = { s:1, tdFpm:360 };
 const P0 = { Tstat:P.Tstat, Pmax:P.Pmax, CD0:P.CD0 };
+/* Aeródromos reales (OpenAIP CC BY-NC 4.0, vía Airfield Directory): solo cambian la densidad del aire */
+const AERO = {
+  proc:{n:'Procedural (nivel del mar)', ft:0,    m:0,     info:''},
+  leas:{n:'LEAS Asturias (416 ft)',      ft:416,  m:126.8, info:'pista 11/29, 2205×45 m, asfalto'},
+  lezl:{n:'LEZL Sevilla San Pablo (111 ft)', ft:111, m:33.8, info:'pista 09/27, 3364×45 m, asfalto'},
+  lezg:{n:'LEZG Zaragoza (862 ft)',      ft:862,  m:262.7, info:'pistas 12R/30L 3718 m y 12L/30R 3032 m'},
+  legr:{n:'LEGR Granada-Jaén (1860 ft)', ft:1860, m:566.9, info:'pista 09/27, 2900×45 m'},
+  lemd:{n:'LEMD Madrid-Barajas (1998 ft)', ft:1998, m:609.0, info:'4 pistas, 3500–4179 m'},
+  levd:{n:'LEVD Valladolid (2775 ft)',   ft:2775, m:845.8, info:'pista 05/23, 3005×45 m'}
+};
+const COARSE = !!(window.matchMedia && matchMedia('(pointer:coarse)').matches);   // móvil/tableta: ayudas activas por defecto
 const Settings = {
   d:{ sens:1, dead:0.035, sound:true, hud:true, turb:0, power:1, drag:1, warn:3.2,
-      tolScale:1, tdFpm:360, invRoll:false, invPitch:false, stick:true, ellipse:true },
+      tolScale:1, tdFpm:360, aero:'proc', aLand:COARSE, aPause:true, aVib:true, aOne:'off', gDead:2, aCoord:COARSE, aLevel:COARSE, aTrim:COARSE, aSpd:COARSE, invRoll:false, invPitch:false, stick:true, ellipse:true },
   load(){ try{ Object.assign(this.d, JSON.parse(localStorage.getItem('a400m_v1_settings')||'{}')); }catch(e){} },
   save(){ try{ localStorage.setItem('a400m_v1_settings', JSON.stringify(this.d)); }catch(e){} },
   apply(){
@@ -4788,6 +5413,7 @@ const Settings = {
     if(typeof applyStickStyle === 'function') applyStickStyle();
     P.Tstat = P0.Tstat*d.power; P.Pmax = P0.Pmax*d.power; P.CD0 = P0.CD0*d.drag;
     P.warnMargin = d.warn*DEG;
+    P.elevM = (AERO[d.aero]||AERO.proc).m;
     TOL.s = d.tolScale; TOL.tdFpm = d.tdFpm;
     hudVisible = d.hud;
     if(ac) ac.turbLevel = d.turb;
@@ -4820,9 +5446,34 @@ const Settings = {
     toggle('Mando elíptico (palanca dibujada)','ellipse');
     toggle('Mando circular (botón en aro)','stick');
     toggle('HUD en cabina','hud'); toggle('Sonido','sound');
+    h('Ayudas de pilotaje (se apagan en las lecciones)');
+    toggle('Timón automático (coordinación)','aCoord'); toggle('Alas niveladas al soltar','aLevel');
+    toggle('Compensador automático','aTrim'); toggle('Mandos más suaves a velocidad alta','aSpd');
     h('Giroscopio del móvil');
+    slider('Zona muerta del giroscopio','gDead',0,8,0.5,'°');
     toggle('Invertir alabeo','invRoll'); toggle('Invertir cabeceo','invPitch');
+    h('Aterrizaje y manejo táctil');
+    toggle('Ayuda visual de aproximación (senda, eje, velocidad objetivo)','aLand');
+    toggle('Pausar solo al salir de la app o con una llamada','aPause');
+    toggle('Vibración en pérdida y toma (solo Android; iPhone no la permite)','aVib');
+    { const w = document.createElement('label'); w.className = 'setRow';
+      w.innerHTML = '<span>Modo una mano</span><select><option value="off">Desactivado</option><option value="right">Mano derecha</option><option value="left">Mano izquierda</option></select>';
+      const sl = w.querySelector('select'); sl.value = self.d.aOne || 'off';
+      sl.addEventListener('change', ()=>{ self.d.aOne = sl.value; if(sl.value!=='off'){ self.d.aCoord = true; self.d.aLevel = true; } self.apply(); self.save(); });
+      el.appendChild(w); }
+    { const w = document.createElement('label'); w.className = 'setRow chk';
+      w.innerHTML = '<input type="checkbox"><span>Gráficos bajos (menos calor y batería; recarga la página)</span>';
+      const inp = w.querySelector('input'); inp.checked = !!GFXLOW;
+      inp.addEventListener('change', ()=> TOUCH.setGfx(inp.checked));
+      el.appendChild(w); }
     h('Ambiente');
+    { const w = document.createElement('label'); w.className = 'setRow';
+      w.innerHTML = '<span>Aeródromo</span><select>'+Object.keys(AERO).map(k=>'<option value="'+k+'">'+AERO[k].n+'</option>').join('')+'</select>';
+      const sl = w.querySelector('select'); sl.value = self.d.aero || 'proc';
+      const n = document.createElement('div'); n.style.cssText = 'font-size:.74rem;color:#8a9aab;line-height:1.5;margin:-2px 0 10px';
+      const upd = ()=>{ const a = AERO[self.d.aero] || AERO.proc; n.textContent = (a.info ? a.info+'. ' : '')+'Aquí solo cambia la densidad del aire (la altitud mostrada sigue siendo sobre el aeródromo); la pista sigue siendo la del simulador. Pulsa Reset para aplicarlo desde el inicio. Datos: OpenAIP, CC BY-NC 4.0, vía Airfield Directory.'; };
+      sl.addEventListener('change', ()=>{ self.d.aero = sl.value; self.apply(); self.save(); upd(); });
+      upd(); el.appendChild(w); el.appendChild(n); }
     slider('Turbulencia (0 nula · 1 ligera · 2 moderada)','turb',0,2,1,'');
     h('Calibración del modelo (para afinar con un instructor)');
     slider('Potencia del motor','power',0.8,1.2,0.01,'×');
@@ -5130,6 +5781,7 @@ const Gyro = {
     } else {                              // vertical
       rollDeg = e.gamma - G.g0; pitchDeg = e.beta - G.b0;
     }
+    { const dz = +Settings.d.gDead || 0; rollDeg = Math.sign(rollDeg)*Math.max(0, Math.abs(rollDeg)-dz); pitchDeg = Math.sign(pitchDeg)*Math.max(0, Math.abs(pitchDeg)-dz); }
     if(Settings.d.invRoll) rollDeg = -rollDeg;
     if(Settings.d.invPitch) pitchDeg = -pitchDeg;
     G.roll = clamp(rollDeg/30, -1, 1); G.pitch = clamp(pitchDeg/20, -1, 1);
@@ -5639,8 +6291,47 @@ function approachLesson(o){
       cAlt(150,.75), cIas(220,15,.75) ],
     done:(st,L)=>st.x>3700 || L.te>=300 };
 
+
+  /* ---------- Marcha atrás con hélices (power-back) · basada en el informe BEA-É A-2024-15-I (Darwin, 1-ago-2024) ---------- */
+  const powerback = { id:'powerback', title:'Marcha atrás con las hélices (power-back)', scene:'ground', freeBrief:true, wind:[2,0], grace:0, allowStall:true, noSinkCoach:true, noGearCoach:true,
+    brief:'Avión parado en la rampa, motores en marcha, <b>flaps arriba</b>. Retrocede unos <b>30 m</b> con las hélices en inversión (palancas a la zona roja, con el teclado mantén <b>N</b>) y <b>no uses los frenos</b>: en marcha atrás frenar hace cabecear el avión hacia arriba hasta que la rampa trasera toca el suelo. Para parar, <b>adelanta las palancas</b> al ralentí. Límites del manual: máx. 2 min de inversión acumulados, mismo empuje en los 4 motores, viento cruzado/en cola ≤ 22 kt, peso &lt; 131,4 t.',
+    steps:['Flaps 0 y viento en cola/cruzado dentro de límites','Palancas a REV (zona roja) suavemente: el avión empieza a retroceder','Velocidad atrás baja: ≤ 8 kt (en el suceso real fueron 7 kt y bastó un frenazo)','Sin frenos: para subiendo las palancas hasta ralentí'],
+    start:(L)=>{ L.d = { x0:null, z0:null, moved:0, maxBack:0, braked:false, revT:0, stopped:false, flap0:null, tip:false }; },
+    tick:(st,L)=>{
+      const d = L.d; const back = -st.u*1.94384;
+      if(d.x0==null){ d.x0 = st.x; d.z0 = st.z; d.flap0 = st.flap < 0.05; L.set('flap', d.flap0, d.flap0 ? 'flaps retraídos' : 'flaps extendidos'); }
+      d.moved = Math.max(d.moved, Math.hypot(st.x-d.x0, st.z-d.z0));
+      if(back > d.maxBack) d.maxBack = back;
+      if(st.onGround && st.rev > 0.05) d.revT += 1/60;
+      if(back > 2 && ac.controls.brake > 0.2) d.braked = true;
+      if(st.tailStrike) d.tip = true;
+      if(d.moved > 12 && back < 0.2 && st.rev < 0.1) d.stopped = true;
+    },
+    end:(st,L)=>{
+      const d = L.d;
+      L.set('back', d.moved >= 25, 'retrocedido '+fmt(d.moved)+' m', true);
+      L.set('spd', d.maxBack > 0.5 && d.maxBack <= 8, 'máx. '+fmt(d.maxBack,1)+' kt hacia atrás', true);
+      L.set('brk', !d.braked && !d.tip, d.tip ? 'la cola tocó el suelo' : (d.braked ? 'frenaste en marcha atrás' : 'sin frenos'), true);
+      L.set('rt', d.revT <= 120, fmt(d.revT)+' s de inversión', true);
+      L.set('stop', d.stopped && !d.braked, d.stopped ? 'detenido con las palancas' : 'no te detuviste', true);
+    },
+    crit:[
+      { id:'flap', ev:true, label:'Flaps retraídos', tol:'flaps 0 (límite del manual)',
+        tip:'El procedimiento del FCOM solo permite el power-back con los flaps retraídos.' },
+      { id:'back', ev:true, label:'Retroceso', tol:'≥ 25 m hacia atrás',
+        tip:'Palancas a la zona roja (REV), poco a poco; con el teclado mantén N. El avión tarda unos segundos en arrancar.' },
+      { id:'spd', ev:true, label:'Velocidad hacia atrás', tol:'≤ 8 kt',
+        tip:'Con poca inversión basta; si coges velocidad, sube las palancas hacia ralentí en vez de frenar.' },
+      { id:'brk', ev:true, label:'Sin frenos en marcha atrás', tol:'sin frenar · sin tocar con la cola',
+        tip:'Frenar con el avión yendo hacia atrás lo hace cabecear hacia arriba (BEA-É, 8° de morro arriba y la rampa golpeó el suelo). Para el avión adelantando las palancas.' },
+      { id:'rt', ev:true, label:'Tiempo de inversión', tol:'≤ 2 min acumulados',
+        tip:'El manual limita la inversión continua en tierra a 2 min seguidos de 15 min de ralentí en tierra.' },
+      { id:'stop', ev:true, label:'Detención con las palancas', tol:'palancas a ralentí, sin frenos',
+        tip:'Sube las palancas hasta ralentí: el empuje inverso se anula y la rodadura detiene el avión.' } ],
+    done:(st,L)=> L.d.stopped || L.te>=300 };
+
   LESSONS.push(start, recto, viraje, ascenso, descenso, aerofr, lento, perdida, perdidaf, tren,
-               despegue, despegueX, despegueF, aprox, sinflaps, toma, xw, pre, emerg, trenemerg, vor);
+               despegue, despegueX, despegueF, aprox, sinflaps, toma, powerback, xw, pre, emerg, trenemerg, vor);
   LESSONS.forEach((l,i)=>{ l.title = (i+1) + ' · ' + l.title.replace(/^\d+ · /, ''); });
   LESSONS.forEach(l=>{ if(!l.radio && (l.id==='despegue' || l.id==='despegueX' || l.id==='despegueF')) l.radio = radioSteps.takeoff; });
   const lc = (id)=> LESSONS.find(l=>l.id===id);
